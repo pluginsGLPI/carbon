@@ -126,6 +126,11 @@ class UsageImpactController extends AbstractController
         $itemtype = $request->request->getString('itemtype');
         $items_id = $request->request->getInt('items_id');
 
+        if (!is_a($itemtype, CommonDBTM::class, true)) {
+            Session::addMessageAfterRedirect(__('Bad arguments.', 'carbon'), false, ERROR);
+            return new RedirectResponse(Html::getBackUrl());
+        }
+
         if (!UsageImpact::canPurge()) {
             Session::addMessageAfterRedirect(__('Reset denied.', 'carbon'), false, ERROR);
             return new RedirectResponse(Html::getBackUrl());

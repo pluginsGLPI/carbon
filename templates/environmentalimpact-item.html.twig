@@ -116,7 +116,7 @@
   </div>
   <div>
     {% if not embodied_impact.isNewItem() %}
-      {% set reset_args = {reset: '', id: embodied_impact.getID()}|json_encode %}
+      {% set reset_args = {reset: '', itemtype: asset.getType(), items_id: asset.getID()}|json_encode %}
       <a class="btn btn-outline-warning me-2" data-carbon-submit-get-link="{{ embodied_impact_action_url }}" data-carbon-submit-get-link-fields="{{ reset_args }}"><i class="ti ti-trash"></i><span>{{ __('Reset data', 'carbon') }}</span></a>
     {% endif %}
     {% set calculate_args = {calculate: '', itemtype: asset.getType(), items_id: asset.getID()}|json_encode %}
