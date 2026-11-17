@@ -226,6 +226,14 @@ class ComputerTest extends CommonAsset
             new DateTime($end_date)
         );
 
+        $new_logs_count = (new DbUtils())->countElementsInTable(
+            getTableForItemType(Log::class),
+            [
+                'itemtype' => $asset->getType(),
+                'items_id' => $asset->getID(),
+            ]
+        );
+
         // Days interval is [$start_date, $end_date[
         $this->assertEquals(7, $count);
 
