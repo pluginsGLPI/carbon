@@ -32,7 +32,6 @@
 
 namespace GlpiPlugin\Carbon\Dashboard;
 
-use Computer;
 use Glpi\Dashboard\Filter;
 use GlpiPlugin\Carbon\Config;
 use GlpiPlugin\Carbon\Impact\Type;
@@ -55,92 +54,14 @@ class Grid
     public static function getDashboardCards(?array $cards = null): array
     {
         $cards ??= [];
-        // Declare the following cards only if we show / edit the quick report page of the plugin
-        $in_carbon_report_page = self::in_carbon_report_page();
-
-        if ($in_carbon_report_page) {
-            // Provide cards for the report page
-            $cards = array_merge($cards, self::getReportCards());
-        } else {
-            // Provide cards for the standard dashboard
-            $cards = array_merge($cards, self::getStandardCards());
-        }
-
-        // Common cards
         $group = __('Carbon', 'carbon');
-        $cards += [
-            'plugin_carbon_assets_completeness_ratio' => [
-                'widgettype'   => ['radar', 'multipleNumber'],
-                'group'        => $group,
-                'label'        => __('Handled assets ratio', 'carbon'),
-                'provider'     => Provider::class . '::getHandledAssetsRatio',
-                'args'         => [
-                    'itemtypes'   => PLUGIN_CARBON_TYPES,
-                ],
-            ],
-            'plugin_carbon_assets_completeness' => [
-                'widgettype' => ['stackedbars'],
-                'group'      => $group,
-                'label'      => __('Handled assets count', 'carbon'),
-                'provider'   => Provider::class . '::getHandledAssetsCounts',
-            ],
-        ];
-
-        if (Config::isDemoMode()) {
-            // Use demo providers
-            foreach ($cards as &$card) {
-                if (!isset($card['provider'])) {
-                    continue;
-                }
-                $card['provider'] = str_replace(Provider::class, DemoProvider::class, $card['provider']);
-            }
-        }
-
-        return $cards;
-    }
-
-    /**
-     * Determine if the user is viewing or editing the reporting dashboard
-     *
-     * @return bool
-     */
-    protected static function in_carbon_report_page(): bool
-    {
-        if (strpos($_SERVER['REQUEST_URI'], 'carbon/front/report.php') !== false) {
-            return true;
-        }
-
-        if (strpos($_SERVER['REQUEST_URI'], '/ajax/dashboard.php') !== false) {
-            if ((($_GET['dashboard'] ?? '') === 'plugin_carbon_board')) {
-                return true;
-            }
-            if (($_POST['dashboard'] ?? '') === 'plugin_carbon_board') {
-                if (in_array($_POST['action'], ['display_add_widget', 'display_edit_widget'])) {
-                    return true;
-                }
-            }
-        }
-
-        return false;
-    }
-
-    /**
-     * Get description of cards for standard dashboard (in GLPI Central page)
-     *
-     * @return array
-     */
-    protected static function getStandardCards(): array
-    {
-        $new_cards = [];
-        $group = __('Carbon', 'carbon');
-
         // Data completeness diagnosis
-
         foreach (PLUGIN_CARBON_TYPES as $itemtype) {
             $type_name = $itemtype::getTypeName(Session::getPluralNumber());
+            $type_name = strtolower($type_name);
             $card_complete_key = 'plugin_carbon_complete_' . $type_name;
-            $card_incomplete_key = 'plugin_carbon_incomplete_' . $type_name;
-            $new_cards += [
+            $card_incomplete_ratio_key = 'plugin_carbon_incomplete_' . $type_name . '_ratio';
+            $cards += [
                 $card_complete_key => [
                     'widgettype'   => ['bigNumber'],
                     'group'        => $group,
@@ -150,105 +71,22 @@ class Grid
                         'itemtype' => $itemtype,
                         'handled'  => true,
                     ],
-                    'filter'       => Filter::getAppliableFilters(Computer::getTable()),
+                    'filter'       => Filter::getAppliableFilters(getTableForItemtype($itemtype)),
                 ],
-                $card_incomplete_key => [
-                    'widgettype'   => ['bigNumber'],
-                    'group'        => $group,
-                    'label'        => sprintf(__('Unhandled %s', 'carbon'), $type_name),
-                    'provider'     => Provider::class . '::getHandledAssetCount',
-                    'args'         => [
-                        'itemtype' => $itemtype,
-                        'handled'  => false,
-                    ],
-                    'filter'       => Filter::getAppliableFilters(Computer::getTable()),
-                ],
-            ];
-        }
-
-        $impact_types = Type::getImpactTypes();
-
-        // Embodied impact
-        foreach ($impact_types as $impact_type) {
-            $key = "plugin_carbon_embodied_{$impact_type}_impact";
-            if (isset($new_cards[$key])) {
-                trigger_error("The card $key already exists", E_USER_WARNING);
-            }
-            $new_cards[$key] = [
-                'widgettype'   => ['bigNumber'],
-                'group'        => $group,
-                'label'        => Type::getEmbodiedImpactLabel($impact_type),
-                'provider'     => Provider::class . '::getImpactOfEmbodiedCriteria',
-                'args'     => [
-                    'impact_type' => $impact_type,
-                ],
-            ];
-        }
-
-        // Usage impact
-        foreach ($impact_types as $impact_type) {
-            $key = "plugin_carbon_usage_{$impact_type}_impact";
-            if (isset($new_cards[$key])) {
-                trigger_error("The card $key already exists", E_USER_WARNING);
-            }
-            $new_cards[$key] = [
-                'widgettype'   => ['bigNumber'],
-                'group'        => $group,
-                'label'        => Type::getUsageImpactLabel($impact_type),
-                'provider'     => Provider::class . '::getImpactOfUsageCriteria',
-                'args'     => [
-                    'impact_type' => $impact_type,
-                ],
-            ];
-        }
-
-        // embodied + usage impact
-        foreach ($impact_types as $impact_type) {
-            $key = "plugin_carbon_all_scopes_{$impact_type}_impact";
-            if (isset($new_cards[$key])) {
-                trigger_error("The card $key already exists", E_USER_WARNING);
-            }
-            $new_cards[$key] = [
-                'widgettype'   => ['bigNumber'],
-                'group'        => $group,
-                'label'        => Type::getEmbodiedAndUsageImpactLabel($impact_type),
-                'provider'     => Provider::class . '::getImpactOfEmbodiedAndUsageCriteria',
-                'args'     => [
-                    'impact_type' => $impact_type,
-                ],
-            ];
-        }
-
-        return $new_cards;
-    }
-
-    /**
-     * Get description of cards for dashboard in the reporting page of the plugin
-     *
-     * @return array
-     */
-    protected static function getReportCards(): array
-    {
-        $new_cards = [];
-        $group = __('Carbon', 'carbon');
-
-        // Data completeness diagnosis
-        foreach (PLUGIN_CARBON_TYPES as $itemtype) {
-            $type_name = $itemtype::getTypeName(Session::getPluralNumber());
-            $type_name = strtolower($type_name);
-            $card_incomplete_ratio_key = 'plugin_carbon_incomplete_' . $type_name . '_ratio';
-            $new_cards += [
                 $card_incomplete_ratio_key => [
                     'widgettype'   => ['unhandled_' . $type_name . '_ratio'],
                     'group'        => $group,
                     'label'        => sprintf(__('Unhandled %s ratio', 'carbon'), $type_name),
                     'provider'     => Provider::class . '::getHandledAssetsCounts',
-                    'args'         => ['itemtypes' => $itemtype],
+                    'args'         => [
+                        'itemtypes' => $itemtype,
+                    ],
+                    'filter'       => Filter::getAppliableFilters(getTableForItemtype($itemtype)),
                 ],
             ];
         }
 
-        $new_cards += [
+        $cards += [
             // Usage impact
             'plugin_carbon_report_usage_carbon_emission_ytd' => [
                 'widgettype'   => ['usage_carbon_emission_ytd'],
@@ -282,13 +120,14 @@ class Grid
             ],
         ];
 
-        foreach (Type::getImpactTypes() as $impact_type) {
+        $impact_types = Type::getImpactTypes();
+        foreach ($impact_types as $impact_type) {
             // Embodied impact
             $key = "plugin_carbon_report_embodied_{$impact_type}_impact";
-            if (isset($new_cards[$key])) {
+            if (isset($cards[$key])) {
                 trigger_error("The card $key already exists", E_USER_WARNING);
             }
-            $new_cards[$key] = [
+            $cards[$key] = [
                 'widgettype'   => ['impact_criteria_number'],
                 'group'        => $group,
                 'label'        => Type::getEmbodiedImpactLabel($impact_type),
@@ -300,10 +139,10 @@ class Grid
 
             // Usage impact
             $key = "plugin_carbon_report_usage_{$impact_type}_impact";
-            if (isset($new_cards[$key])) {
+            if (isset($cards[$key])) {
                 trigger_error("The card $key already exists", E_USER_WARNING);
             }
-            $new_cards[$key] = [
+            $cards[$key] = [
                 'widgettype'   => ['impact_criteria_number'],
                 'group'        => $group,
                 'label'        => Type::getUsageImpactLabel($impact_type),
@@ -315,10 +154,10 @@ class Grid
 
             // Embodied + Usage
             $key = "plugin_carbon_all_scopes_{$impact_type}_impact";
-            if (isset($new_cards[$key])) {
+            if (isset($cards[$key])) {
                 trigger_error("The card $key already exists", E_USER_WARNING);
             }
-            $new_cards[$key] = [
+            $cards[$key] = [
                 'widgettype'   => ['impact_criteria_number'],
                 'group'        => $group,
                 'label'        => Type::getEmbodiedAndUsageImpactLabel($impact_type),
@@ -330,7 +169,7 @@ class Grid
         }
 
         // Informational content
-        $new_cards += [
+        $cards += [
             'plugin_carbon_report_information_video' => [
                 'widgettype'   => ['information_video'],
                 'group'        => $group,
@@ -343,7 +182,37 @@ class Grid
             ],
         ];
 
-        return $new_cards;
+        // Common cards
+        $group = __('Carbon', 'carbon');
+        $cards += [
+            'plugin_carbon_assets_completeness_ratio' => [
+                'widgettype'   => ['radar', 'multipleNumber'],
+                'group'        => $group,
+                'label'        => __('Handled assets ratio', 'carbon'),
+                'provider'     => Provider::class . '::getHandledAssetsRatio',
+                'args'         => [
+                    'itemtypes'   => PLUGIN_CARBON_TYPES,
+                ],
+            ],
+            'plugin_carbon_assets_completeness' => [
+                'widgettype' => ['stackedbars'],
+                'group'      => $group,
+                'label'      => __('Handled assets count', 'carbon'),
+                'provider'   => Provider::class . '::getHandledAssetsCounts',
+            ],
+        ];
+
+        if (Config::isDemoMode()) {
+            // Use demo providers
+            foreach ($cards as &$card) {
+                if (!isset($card['provider'])) {
+                    continue;
+                }
+                $card['provider'] = str_replace(Provider::class, DemoProvider::class, $card['provider']);
+            }
+        }
+
+        return $cards;
     }
 
     /**
