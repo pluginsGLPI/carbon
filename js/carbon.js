@@ -41,3 +41,45 @@ window.GLPIPlugin.Carbon = {
         }
     }
 };
+
+document.addEventListener('click', (e) => {
+    const element = e.target.closest('[data-carbon-confirm]');
+    if (element && !window.confirm(element.dataset.carbonConfirm)) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+    }
+}, true);
+
+document.addEventListener('click', (e) => {
+    const element = e.target.closest('[data-carbon-submit-get-link]');
+    if (element === null || e.defaultPrevented) {
+        return;
+    }
+    e.preventDefault();
+    submitGetLink(
+        element.dataset.carbonSubmitGetLink,
+        JSON.parse(element.dataset.carbonSubmitGetLinkFields ?? '{}')
+    );
+});
+
+$(document).on('change', 'select[name="plugin_carbon_sources_id"]', function () {
+    const zone_dom_id = $('select[name="plugin_carbon_zones_id"]').prop('id').replace(/\D+/g, '');
+    $('select[name="plugin_carbon_zones_id"]').closest('.btn-group').load(
+        CFG_GLPI.root_doc + '/plugins/carbon/ajax/dropdownZone.php', {
+            plugin_carbon_sources_id: document.querySelector('select[name="plugin_carbon_sources_id"]').value,
+            dom_id: zone_dom_id
+        }
+    );
+});
+
+$(document).on('click', '[data-carbon-toggle-zone]', function (event) {
+    event.preventDefault();
+    const form_data = new FormData();
+    form_data.append('id', this.dataset.carbonToggleZone);
+    fetch(CFG_GLPI.root_doc + '/plugins/carbon/ajax/toggleZoneDownload.php', {
+        method: 'POST',
+        body: form_data,
+    }).then(() => {
+        reloadTab();
+    });
+});
