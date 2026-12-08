@@ -62,7 +62,7 @@ class Grid
         $group = __('Carbon', 'carbon');
         // Data completeness diagnosis
         foreach (PLUGIN_CARBON_TYPES as $itemtype) {
-            $type_name = $itemtype::getTypeName(Session::getPluralNumber());
+            $type_name = array_last(explode('\\', $itemtype));
             $type_name = strtolower($type_name);
             $card_complete_key = 'plugin_carbon_complete_' . $type_name;
             $card_incomplete_ratio_key = 'plugin_carbon_incomplete_' . $type_name . '_ratio';
