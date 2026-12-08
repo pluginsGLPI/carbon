@@ -57,21 +57,12 @@
         <div class="empty-card no-data">{{ __('No data found') }}</div>
         <i class="main-icon {{ icon }}"></i>
     {% else %}
-        <div class="chart"></div>
+        <div class="chart" data-carbon-chart="{{ data|json_encode }}"></div>
     {% endif %}
 </div>
 
 {% if data.radar.indicator|length > 0 %}
     {% block scripts %}
-        <script type="module">
-        (async () => {
-            const chartElement = document.querySelector('#{{ chart_id }} .chart');
-            const chart = echarts.init(chartElement);
-            chart.setOption({{ data|json_encode(constant('JSON_PRETTY_PRINT'))|raw }});
-
-            const chartResizeObserver = new ResizeObserver(() => chart.resize());
-            chartResizeObserver.observe(chartElement);
-        })();
-        </script>
+        {{ call('Html::script', ['/plugins/carbon/lib/carbon-dashboard.js', {'version': constant('PLUGIN_CARBON_VERSION')}, false])|raw }}
     {% endblock %}
 {% endif %}
