@@ -41,7 +41,7 @@ use function Safe\json_encode;
 
 class migration_to_1_4_1_Test extends CommonTestCase
 {
-    public function testUpdateHandledRatioCard()
+    public function test_update_handled_ratio_card()
     {
         /** @var DBmysql $DB */
         global $DB;
