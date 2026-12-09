@@ -133,7 +133,7 @@ class Grid
                 trigger_error("The card $key already exists", E_USER_WARNING);
             }
             $cards[$key] = [
-                'widgettype'   => ['impact_criteria_number'],
+                'widgettype'   => ['bigNumber','impact_criteria_number'],
                 'group'        => $group,
                 'label'        => Type::getEmbodiedImpactLabel($impact_type),
                 'provider'     => Provider::class . '::getImpactOfEmbodiedCriteria',
@@ -148,7 +148,7 @@ class Grid
                 trigger_error("The card $key already exists", E_USER_WARNING);
             }
             $cards[$key] = [
-                'widgettype'   => ['impact_criteria_number'],
+                'widgettype'   => ['bigNumber','impact_criteria_number'],
                 'group'        => $group,
                 'label'        => Type::getUsageImpactLabel($impact_type),
                 'provider'     => Provider::class . '::getImpactOfUsageCriteria',
@@ -163,7 +163,7 @@ class Grid
                 trigger_error("The card $key already exists", E_USER_WARNING);
             }
             $cards[$key] = [
-                'widgettype'   => ['impact_criteria_number'],
+                'widgettype'   => ['bigNumber','impact_criteria_number'],
                 'group'        => $group,
                 'label'        => Type::getEmbodiedAndUsageImpactLabel($impact_type),
                 'provider'     => Provider::class . '::getImpactOfEmbodiedAndUsageCriteria',
