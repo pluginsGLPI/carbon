@@ -62,10 +62,10 @@ class Grid
         $group = __('Carbon', 'carbon');
         // Data completeness diagnosis
         foreach (PLUGIN_CARBON_TYPES as $itemtype) {
-            $type_name = array_last(explode('\\', $itemtype));
-            $type_name = strtolower($type_name);
-            $card_complete_key = 'plugin_carbon_complete_' . $type_name;
-            $card_incomplete_ratio_key = 'plugin_carbon_incomplete_' . $type_name . '_ratio';
+            $type_name = strtolower($itemtype::getTypeName(Session::getPluralNumber()));
+            $card_complete_key = 'plugin_carbon_complete_' . $itemtype;
+            $card_incomplete_key = 'plugin_carbon_incomplete_' . $itemtype;
+            $card_incomplete_ratio_key = $card_incomplete_key . '_ratio';
             $cards += [
                 $card_complete_key => [
                     'widgettype'   => ['bigNumber'],
@@ -78,8 +78,19 @@ class Grid
                     ],
                     'filter'       => Filter::getAppliableFilters(getTableForItemtype($itemtype)),
                 ],
+                $card_incomplete_key => [
+                    'widgettype'   => ['bigNumber'],
+                    'group'        => $group,
+                    'label'        => sprintf(__('Unhandled %s', 'carbon'), $type_name),
+                    'provider'     => Provider::class . '::getHandledAssetCount',
+                    'args'         => [
+                        'itemtype' => $itemtype,
+                        'handled'  => false,
+                    ],
+                    'filter'       => Filter::getAppliableFilters(getTableForItemtype($itemtype)),
+                ],
                 $card_incomplete_ratio_key => [
-                    'widgettype'   => ['unhandled_' . $type_name . '_ratio'],
+                    'widgettype'   => ['unhandled_' . $itemtype . '_ratio'],
                     'group'        => $group,
                     'label'        => sprintf(__('Unhandled %s ratio', 'carbon'), $type_name),
                     'provider'     => Provider::class . '::getHandledAssetsCounts',
