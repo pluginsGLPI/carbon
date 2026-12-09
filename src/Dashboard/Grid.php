@@ -63,8 +63,9 @@ class Grid
         // Data completeness diagnosis
         foreach (PLUGIN_CARBON_TYPES as $itemtype) {
             $type_name = strtolower($itemtype::getTypeName(Session::getPluralNumber()));
-            $card_complete_key = 'plugin_carbon_complete_' . $itemtype;
-            $card_incomplete_key = 'plugin_carbon_incomplete_' . $itemtype;
+            $itemtype_key = strtolower($itemtype);
+            $card_complete_key = 'plugin_carbon_complete_' . $itemtype_key;
+            $card_incomplete_key = 'plugin_carbon_incomplete_' . $itemtype_key;
             $card_incomplete_ratio_key = $card_incomplete_key . '_ratio';
             $cards += [
                 $card_complete_key => [
@@ -104,13 +105,13 @@ class Grid
 
         $cards += [
             // Usage impact
-            'plugin_carbon_report_usage_carbon_emission_ytd' => [
+            'plugin_carbon_usage_carbon_emission_ytd' => [
                 'widgettype'   => ['usage_carbon_emission_ytd'],
                 'group'        => $group,
                 'label'        => __('Usage carbon emission year to date', 'carbon'),
                 'provider'     => Provider::class . '::getUsageCarbonEmissionYearToDate',
             ],
-            'plugin_carbon_report_usage_carbon_emission_two_last_months' => [
+            'plugin_carbon_usage_carbon_emission_two_last_months' => [
                 'widgettype'   => ['total_usage_carbon_emission_two_last_months'],
                 'group'        => $group,
                 'label'        => __('Monthly carbon emission', 'carbon'),
@@ -119,7 +120,7 @@ class Grid
                     'crit'        => [],
                 ],
             ],
-            'plugin_carbon_report_usage_carbon_emissions_graph' => [
+            'plugin_carbon_usage_carbon_emissions_graph' => [
                 'widgettype'   => ['usage_gwp_monthly'],
                 'group'        => $group,
                 'label'        => __('Usage global warming potential chart', 'carbon'),
@@ -128,7 +129,7 @@ class Grid
                     'crit'        => [],
                 ],
             ],
-            'plugin_carbon_report_biggest_gwp_per_model' => [
+            'plugin_carbon_biggest_gwp_per_model' => [
                 'widgettype'   => ['most_gwp_impacting_computer_models'],
                 'group'        => $group,
                 'label'        => __('Biggest monthly averaged carbon emission per model', 'carbon'),
@@ -139,7 +140,7 @@ class Grid
         $impact_types = Type::getImpactTypes();
         foreach ($impact_types as $impact_type) {
             // Embodied impact
-            $key = "plugin_carbon_report_embodied_{$impact_type}_impact";
+            $key = "plugin_carbon_embodied_{$impact_type}_impact";
             if (isset($cards[$key])) {
                 trigger_error("The card $key already exists", E_USER_WARNING);
             }
@@ -154,7 +155,7 @@ class Grid
             ];
 
             // Usage impact
-            $key = "plugin_carbon_report_usage_{$impact_type}_impact";
+            $key = "plugin_carbon_usage_{$impact_type}_impact";
             if (isset($cards[$key])) {
                 trigger_error("The card $key already exists", E_USER_WARNING);
             }
@@ -186,12 +187,12 @@ class Grid
 
         // Informational content
         $cards += [
-            'plugin_carbon_report_information_video' => [
+            'plugin_carbon_information_video' => [
                 'widgettype'   => ['information_video'],
                 'group'        => $group,
                 'label'        => __('Environmental impact information video', 'carbon'),
             ],
-            'plugin_carbon_report_methodology_information' => [
+            'plugin_carbon_methodology_information' => [
                 'widgettype'   => ['methodology_information'],
                 'group'        => $group,
                 'label'        => __('Environmental impact methodology information', 'carbon'),

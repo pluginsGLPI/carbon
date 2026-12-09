@@ -87,8 +87,8 @@ foreach ($languages as $language_code) {
 }
 
 foreach ($result as $row) {
-    $new_card_id = str_replace($search, $replace, $row['card_id']);
-    $new_gridstack_id = str_replace($search, $replace, $row['gridstack_id']);
+    $new_card_id = str_ireplace($search, $replace, $row['card_id']);
+    $new_gridstack_id = str_ireplace($search, $replace, $row['gridstack_id']);
     if ($new_card_id !== $row['card_id'] || $new_gridstack_id !== $row['gridstack_id']) {
         $dashboard_item->update([
             'id' => $row['id'],
@@ -109,8 +109,8 @@ foreach ($languages as $language_code) {
     $search[] = $TRANSLATE->translatePlural('Monitor', 'Monitors', $language->plural_number, 'glpi', $language_code);
 }
 foreach ($result as $row) {
-    $new_card_id = str_replace($search, $replace, $row['card_id']);
-    $new_gridstack_id = str_replace($search, $replace, $row['gridstack_id']);
+    $new_card_id = str_ireplace($search, $replace, $row['card_id']);
+    $new_gridstack_id = str_ireplace($search, $replace, $row['gridstack_id']);
     if ($new_card_id !== $row['card_id'] || $new_gridstack_id !== $row['gridstack_id']) {
         $dashboard_item->update([
             'id' => $row['id'],
@@ -131,8 +131,8 @@ foreach ($languages as $language_code) {
     $search[] = $TRANSLATE->translatePlural('Network device', 'Network devices', $language->plural_number, 'glpi', $language_code);
 }
 foreach ($result as $row) {
-    $new_card_id = str_replace($search, $replace, $row['card_id']);
-    $new_gridstack_id = str_replace($search, $replace, $row['gridstack_id']);
+    $new_card_id = str_ireplace($search, $replace, $row['card_id']);
+    $new_gridstack_id = str_ireplace($search, $replace, $row['gridstack_id']);
     if ($new_card_id !== $row['card_id'] || $new_gridstack_id !== $row['gridstack_id']) {
         $dashboard_item->update([
             'id' => $row['id'],
