@@ -35,9 +35,8 @@ use Glpi\Dashboard\Item as DashboardItem;
 /** @var DBmysql $DB */
 /** @var Migration $migration */
 
-// find the dashboard items that have been removed in 1.4.1 and migrate them to the new ones
-// - plugin_carbon_report_embodied_*_impact --> plugin_carbon_embodied_*_impact
 
+// Drop 'report_' prefix from the card_id and gridstack_id
 $result = $DB->request([
     'FROM' => getTableForItemType(DashboardItem::class),
     'WHERE' => [
@@ -45,7 +44,6 @@ $result = $DB->request([
     ],
 ]);
 
-// Drop 'report_' prefix from the card_id and gridstack_id
 $dashboard_item = new DashboardItem();
 foreach ($result as $row) {
     $new_card_id = str_replace('report_', '', $row['card_id']);
@@ -58,7 +56,7 @@ foreach ($result as $row) {
 }
 
 // -------------------------------------------------
-// De-localize type names in card__d and gridstack_id
+// De-localize type names in card_d and gridstack_id
 // Only related to completeness statistics
 // -------------------------------------------------
 $result = $DB->request([
