@@ -76,7 +76,7 @@ $languages = Dropdown::getLanguages();
 $search_computer = [];
 $search_monitor = [];
 $search_network_equipment = [];
-$initial_language= Session::getLanguage();
+$initial_language = Session::getLanguage();
 foreach ($languages as $language_code => $language_name) {
     Session::loadLanguage($language_code);
     $search_computer[] = Computer::getTypeName(Session::getPluralNumber());

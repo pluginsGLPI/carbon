@@ -32,7 +32,6 @@
 
 namespace GlpiPlugin\Carbon\Dashboard;
 
-use Computer;
 use Glpi\Dashboard\Dashboard;
 use Glpi\Dashboard\Filter;
 use GlpiPlugin\Carbon\Config;
@@ -200,7 +199,6 @@ class Grid
         ];
 
         // Common cards
-        $group = __('Carbon', 'carbon');
         $cards += [
             'plugin_carbon_assets_completeness_ratio' => [
                 'widgettype'   => ['radar', 'multipleNumber'],
