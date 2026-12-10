@@ -31,12 +31,9 @@
  */
 
 use Glpi\Dashboard\Item as DashboardItem;
-use Glpi\Locale\LanguageRegistry;
-use Laminas\I18n\Translator\TranslatorInterface;
 
 /** @var DBmysql $DB */
 /** @var Migration $migration */
-/** @var TranslatorInterface $TRANSLATE */
 
 // find the dashboard items that have been removed in 1.4.1 and migrate them to the new ones
 // - plugin_carbon_report_embodied_*_impact --> plugin_carbon_embodied_*_impact
@@ -44,7 +41,7 @@ use Laminas\I18n\Translator\TranslatorInterface;
 $result = $DB->request([
     'FROM' => getTableForItemType(DashboardItem::class),
     'WHERE' => [
-        'card_id' => ['LIKE' => 'plugin_carbon_report_%']
+        'card_id' => ['LIKE', 'plugin_carbon_report_%'],
     ],
 ]);
 
@@ -68,27 +65,34 @@ $result = $DB->request([
     'FROM' => getTableForItemType(DashboardItem::class),
     'WHERE' => [
         'OR' => [
-            ['card_id' => ['LIKE' => 'plugin_carbon_complete_%']],
-            ['card_id' => ['LIKE' => 'plugin_carbon_incomplete_%']],
+            ['card_id' => ['LIKE', 'plugin_carbon_complete_%']],
+            ['card_id' => ['LIKE', 'plugin_carbon_incomplete_%']],
         ],
     ],
 ]);
 
-// Computers
+// prepare strings to replace
 $languages = Dropdown::getLanguages();
-$search = [];
-$replace = strtolower(Computer::class);
-foreach ($languages as $language_code) {
-    $language = LanguageRegistry::tryGet($language_code);
-    if ($language === null) {
-        continue;
-    }
-    $search[] = $TRANSLATE->translatePlural('Computer', 'Computers', $language->plural_number, 'glpi', $language_code);
+$search_computer = [];
+$search_monitor = [];
+$search_network_equipment = [];
+$initial_language= Session::getLanguage();
+foreach ($languages as $language_code => $language_name) {
+    Session::loadLanguage($language_code);
+    $search_computer[] = Computer::getTypeName(Session::getPluralNumber());
+    $search_monitor[] = Monitor::getTypeName(Session::getPluralNumber());
+    $search_network_equipment[] = NetworkEquipment::getTypeName(Session::getPluralNumber());
 }
+Session::loadLanguage($initial_language);
+$search_computer = array_unique($search_computer);
+$search_monitor = array_unique($search_monitor);
+$search_network_equipment = array_unique($search_network_equipment);
 
+// Computers
+$replace = strtolower(Computer::class);
 foreach ($result as $row) {
-    $new_card_id = str_ireplace($search, $replace, $row['card_id']);
-    $new_gridstack_id = str_ireplace($search, $replace, $row['gridstack_id']);
+    $new_card_id = str_ireplace($search_computer, $replace, $row['card_id']);
+    $new_gridstack_id = str_ireplace($search_computer, $replace, $row['gridstack_id']);
     if ($new_card_id !== $row['card_id'] || $new_gridstack_id !== $row['gridstack_id']) {
         $dashboard_item->update([
             'id' => $row['id'],
@@ -99,18 +103,10 @@ foreach ($result as $row) {
 }
 
 // Monitors
-$search = [];
 $replace = strtolower(Monitor::class);
-foreach ($languages as $language_code) {
-    $language = LanguageRegistry::tryGet($language_code);
-    if ($language === null) {
-        continue;
-    }
-    $search[] = $TRANSLATE->translatePlural('Monitor', 'Monitors', $language->plural_number, 'glpi', $language_code);
-}
 foreach ($result as $row) {
-    $new_card_id = str_ireplace($search, $replace, $row['card_id']);
-    $new_gridstack_id = str_ireplace($search, $replace, $row['gridstack_id']);
+    $new_card_id = str_ireplace($search_monitor, $replace, $row['card_id']);
+    $new_gridstack_id = str_ireplace($search_monitor, $replace, $row['gridstack_id']);
     if ($new_card_id !== $row['card_id'] || $new_gridstack_id !== $row['gridstack_id']) {
         $dashboard_item->update([
             'id' => $row['id'],
@@ -121,18 +117,10 @@ foreach ($result as $row) {
 }
 
 // NetworkEquipment
-$search = [];
 $replace = strtolower(NetworkEquipment::class);
-foreach ($languages as $language_code) {
-    $language = LanguageRegistry::tryGet($language_code);
-    if ($language === null) {
-        continue;
-    }
-    $search[] = $TRANSLATE->translatePlural('Network device', 'Network devices', $language->plural_number, 'glpi', $language_code);
-}
 foreach ($result as $row) {
-    $new_card_id = str_ireplace($search, $replace, $row['card_id']);
-    $new_gridstack_id = str_ireplace($search, $replace, $row['gridstack_id']);
+    $new_card_id = str_ireplace($search_network_equipment, $replace, $row['card_id']);
+    $new_gridstack_id = str_ireplace($search_network_equipment, $replace, $row['gridstack_id']);
     if ($new_card_id !== $row['card_id'] || $new_gridstack_id !== $row['gridstack_id']) {
         $dashboard_item->update([
             'id' => $row['id'],
