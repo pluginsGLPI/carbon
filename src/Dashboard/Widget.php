@@ -115,7 +115,7 @@ class Widget extends GlpiDashboardWidget
         // Data diagnostic
         if (in_array(Computer::class, PLUGIN_CARBON_TYPES)) {
             $types += [
-                'unhandled_computers_ratio' => [
+                'unhandled_computer_ratio' => [
                     'label'    => __('Unhandled Computers', 'carbon'),
                     'function' => self::class . '::DisplayUnhandledComputersRatio',
                     'image'      => '',
@@ -126,7 +126,7 @@ class Widget extends GlpiDashboardWidget
         }
         if (in_array(Monitor::class, PLUGIN_CARBON_TYPES)) {
             $types += [
-                'unhandled_monitors_ratio' => [
+                'unhandled_monitor_ratio' => [
                     'label'    => __('Unhandled Monitors', 'carbon'),
                     'function' => self::class . '::DisplayUnhandledMonitorsRatio',
                     'image'      => '',
@@ -137,7 +137,7 @@ class Widget extends GlpiDashboardWidget
         }
         if (in_array(NetworkEquipment::class, PLUGIN_CARBON_TYPES)) {
             $types += [
-                'unhandled_network_equipments_ratio' => [
+                'unhandled_networkequipment_ratio' => [
                     'label'    => __('Unhandled Network equipments', 'carbon'),
                     'function' => self::class . '::DisplayUnhandledNetworkEquipmentsRatio',
                     'image'      => '',
