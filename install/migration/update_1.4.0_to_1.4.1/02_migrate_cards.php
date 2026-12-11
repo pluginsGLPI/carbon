@@ -32,9 +32,11 @@
 
 use Glpi\Dashboard\Item as DashboardItem;
 
+use function Safe\json_decode;
+use function Safe\json_encode;
+
 /** @var DBmysql $DB */
 /** @var Migration $migration */
-
 
 // Drop 'report_' prefix from the card_id and gridstack_id
 $result = $DB->request([
@@ -126,4 +128,27 @@ foreach ($result as $row) {
             'gridstack_id' => $new_gridstack_id,
         ]);
     }
+}
+
+$result = $DB->request([
+    'FROM' => getTableForItemType(DashboardItem::class),
+    'WHERE' => [
+        'card_id' => ['LIKE', 'plugin_carbon_%'],
+    ],
+]);
+foreach ($result as $row) {
+    $options = json_decode($row['card_options'], true);
+    if (is_null($options['widgettype'] ?? null)) {
+        continue;
+    }
+    $options['widgettype'] = match ($options['widgettype']) {
+        'unhandled_computers_ratio' => 'unhandled_computer_ratio',
+        'unhandled_monitors_ratio' => 'unhandled_monitor_ratio',
+        'unhandled_network_equipments_ratio' => 'unhandled_network_equipment_ratio',
+        default => $options['widgettype'],
+    };
+    $dashboard_item->update([
+        'id' => $row['id'],
+        'card_options' => json_encode($options),
+    ]);
 }

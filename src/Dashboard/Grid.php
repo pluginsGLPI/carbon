@@ -90,7 +90,7 @@ class Grid
                     'filter'       => Filter::getAppliableFilters(getTableForItemtype($itemtype)),
                 ],
                 $card_incomplete_ratio_key => [
-                    'widgettype'   => ['unhandled_' . $itemtype . '_ratio'],
+                    'widgettype'   => ['unhandled_' . $itemtype_key . '_ratio'],
                     'group'        => $group,
                     'label'        => sprintf(__('Unhandled %s ratio', 'carbon'), $type_name),
                     'provider'     => Provider::class . '::getHandledAssetsCounts',

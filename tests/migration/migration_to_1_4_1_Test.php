@@ -138,6 +138,65 @@ class migration_to_1_4_1_Test extends DbTestCase
         }
     }
 
+    public function test_migrate_legacy_widget_types()
+    {
+        /** @var DBmysql $DB */
+        global $DB;
+
+        require_once __DIR__ . '/../../install/Install.php';
+
+        $DB->insert('glpi_dashboards_dashboards', [
+            'key'  => 'plugin_carbon_migration_widget_types_test',
+            'name' => 'plugin_carbon_migration_widget_types_test',
+        ]);
+        $dashboard_id = $DB->insertId();
+        $cards = [
+            'computer' => [
+                'card_id' => 'plugin_carbon_test_computers_ratio',
+                'widgettype' => 'unhandled_computers_ratio',
+                'expected_widgettype' => 'unhandled_computer_ratio',
+            ],
+            'monitor' => [
+                'card_id' => 'plugin_carbon_test_monitors_ratio',
+                'widgettype' => 'unhandled_monitors_ratio',
+                'expected_widgettype' => 'unhandled_monitor_ratio',
+            ],
+            'network_equipment' => [
+                'card_id' => 'plugin_carbon_test_network_equipments_ratio',
+                'widgettype' => 'unhandled_network_equipments_ratio',
+                'expected_widgettype' => 'unhandled_network_equipment_ratio',
+            ],
+            'other_plugin' => [
+                'card_id' => 'plugin_example_test',
+                'widgettype' => 'unhandled_computers_ratio',
+                'expected_widgettype' => 'unhandled_computers_ratio',
+            ],
+        ];
+        $ids = [];
+        foreach ($cards as $key => $card) {
+            $DB->insert('glpi_dashboards_items', [
+                'dashboards_dashboards_id' => $dashboard_id,
+                'gridstack_id' => "plugin_carbon_migration_widget_types_{$key}",
+                'card_id' => $card['card_id'],
+                'card_options' => json_encode(['widgettype' => $card['widgettype']]),
+            ]);
+            $ids[$key] = $DB->insertId();
+        }
+
+        $install = new Install(new Migration('1.4.1'));
+        $migrations = $install->getMigrationsToDo('1.4.0');
+        $install->upgradeOneVersion(key($migrations), current($migrations));
+
+        foreach ($cards as $key => $card) {
+            $row = $DB->request([
+                'FROM'  => 'glpi_dashboards_items',
+                'WHERE' => ['id' => $ids[$key]],
+            ])->current();
+            $card_options = json_decode($row['card_options'], true);
+            $this->assertSame($card['expected_widgettype'], $card_options['widgettype']);
+        }
+    }
+
     private array $migration_fixture =  [
         [
             'gridstack_id' => 'plugin_carbon_incomplete_ordinateurs_ratio_c0cd32a5-1695-4076-bacd-c8b3b246dcf1',
