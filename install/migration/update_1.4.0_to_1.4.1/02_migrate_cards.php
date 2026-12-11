@@ -144,7 +144,7 @@ foreach ($result as $row) {
     $options['widgettype'] = match ($options['widgettype']) {
         'unhandled_computers_ratio' => 'unhandled_computer_ratio',
         'unhandled_monitors_ratio' => 'unhandled_monitor_ratio',
-        'unhandled_network_equipments_ratio' => 'unhandled_network_equipment_ratio',
+        'unhandled_network_equipments_ratio' => 'unhandled_networkequipment_ratio',
         default => $options['widgettype'],
     };
     $dashboard_item->update([

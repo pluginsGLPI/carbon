@@ -137,7 +137,7 @@ class Widget extends GlpiDashboardWidget
         }
         if (in_array(NetworkEquipment::class, PLUGIN_CARBON_TYPES)) {
             $types += [
-                'unhandled_network_equipment_ratio' => [
+                'unhandled_networkequipment_ratio' => [
                     'label'    => __('Unhandled Network equipments', 'carbon'),
                     'function' => self::class . '::DisplayUnhandledNetworkEquipmentsRatio',
                     'image'      => '',

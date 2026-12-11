@@ -32,6 +32,7 @@
 
 namespace GlpiPlugin\Carbon\Dashboard\Tests;
 
+use Glpi\Dashboard\Widget as GlpiWidget;
 use GlpiPlugin\Carbon\Dashboard\Grid;
 use GlpiPlugin\Carbon\Dashboard\Widget;
 use GlpiPlugin\Carbon\Tests\DbTestCase;
@@ -49,7 +50,7 @@ class GridTest extends DbTestCase
     public function testDashboardCardsHaveLabels(): void
     {
         $cards = Grid::getDashboardCards();
-        $widgets = Widget::WidgetTypes();
+        $widgets = array_keys(GlpiWidget::getAllTypes());
 
         $this->assertNotEmpty($cards);
         foreach ($cards as $card_id => $card) {
@@ -57,9 +58,8 @@ class GridTest extends DbTestCase
             $this->assertArrayHasKey('label', $card, "Dashboard card '$card_id' has no label");
             $this->assertIsString($card['label'], "Dashboard card '$card_id' label is not a string");
             // Check unregistered widget types
-            $options = json_decode($card['card_options'] ?? '{}', true);
-            if (isset($options['widgettype']) && !isset($widgets[$options['widgettype']])) {
-                $this->fail("Dashboard card '$card_id' has an unregistered widget type '{$options['widgettype']}'");
+            if (count(array_intersect($card['widgettype'], $widgets)) !== count($card['widgettype'])) {
+                $this->fail("Dashboard card '$card_id' has an unregistered widget type '{$card['widgettype']}'");
             }
         }
     }

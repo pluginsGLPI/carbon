@@ -152,19 +152,19 @@ class migration_to_1_4_1_Test extends DbTestCase
         $dashboard_id = $DB->insertId();
         $cards = [
             'computer' => [
-                'card_id' => 'plugin_carbon_test_computers_ratio',
+                'card_id' => 'plugin_carbon_test_computer_ratio',
                 'widgettype' => 'unhandled_computers_ratio',
                 'expected_widgettype' => 'unhandled_computer_ratio',
             ],
             'monitor' => [
-                'card_id' => 'plugin_carbon_test_monitors_ratio',
+                'card_id' => 'plugin_carbon_test_monitor_ratio',
                 'widgettype' => 'unhandled_monitors_ratio',
                 'expected_widgettype' => 'unhandled_monitor_ratio',
             ],
             'network_equipment' => [
-                'card_id' => 'plugin_carbon_test_network_equipments_ratio',
+                'card_id' => 'plugin_carbon_test_networkequipment_ratio',
                 'widgettype' => 'unhandled_network_equipments_ratio',
-                'expected_widgettype' => 'unhandled_network_equipment_ratio',
+                'expected_widgettype' => 'unhandled_networkequipment_ratio',
             ],
             'other_plugin' => [
                 'card_id' => 'plugin_example_test',
