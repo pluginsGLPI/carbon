@@ -98,10 +98,6 @@ function plugin_init_carbon()
     /** @var array $CFG_GLPI */
     global $CFG_GLPI;
 
-    if (!Plugin::isPluginActive('carbon')) {
-        return;
-    }
-
     require_once(__DIR__ . '/vendor/autoload.php');
     plugin_carbon_setupHooks();
     plugin_carbon_registerClasses();
@@ -214,6 +210,7 @@ function plugin_version_carbon(): array
         'author'         => '<a href="http://www.teclib.com">Teclib\'</a>',
         'license'        => 'GPLv3',
         'homepage'       => '',
+        'csp_compliant'  => true,
         'requirements'   => [
             'glpi' => [
                 'min' => PLUGIN_CARBON_MIN_GLPI_VERSION,

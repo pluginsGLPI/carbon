@@ -66,25 +66,10 @@
 </style>
 <div class="card" id="{{ id }}">
     <div class="card-body">
-        <div id="{{ id }}_carbon_emission_per_model_chart"></div>
+        <div id="{{ id }}_carbon_emission_per_model_chart" data-carbon-chart="{{ data|json_encode }}" data-carbon-chart-click-url></div>
     </div>
 </div>
 
 {% block scripts %}
-<script>
-  (async () => {
-    const chartElement = document.getElementById('{{ id }}_carbon_emission_per_model_chart');
-    const carbonEmissionPerModelChart = echarts.init(chartElement);
-    carbonEmissionPerModelChart.setOption({{ data|json_encode|raw }});
-    carbonEmissionPerModelChart.on('click', (params) => {
-      const dataUrl = _.get(params, 'data.url', '');
-      if (dataUrl.length > 0) {
-        window.location.href = dataUrl;
-      }
-    });
-
-    const chartResizeObserver = new ResizeObserver(() => carbonEmissionPerModelChart.resize());
-    chartResizeObserver.observe(chartElement);
-  })();
-</script>
+{{ call('Html::script', ['/plugins/carbon/lib/carbon-dashboard.js', {'version': constant('PLUGIN_CARBON_VERSION')}, false])|raw }}
 {% endblock %}
