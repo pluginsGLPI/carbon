@@ -159,7 +159,6 @@ class UsageImpactController extends AbstractController
         // @var class-string<AbstractAsset> $gwp_impact_class
 
         $history = $this->resolve($gwp_impact_class);
-        /** @var class-string<CommonDBTM> $asset_itemtype */
         $asset_itemtype = $history->getItemtype();
         if (!is_a($asset_itemtype, CommonDBTM::class, true)) {
             Session::addMessageAfterRedirect(__('Bad arguments.', 'carbon'), false, ERROR);

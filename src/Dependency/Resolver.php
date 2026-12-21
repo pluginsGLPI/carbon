@@ -32,6 +32,9 @@
 
 namespace GlpiPlugin\Carbon\Dependency;
 
+use CommonGLPI;
+use InvalidArgumentException;
+
 class Resolver
 {
     private static array $instances = [];
@@ -52,6 +55,15 @@ class Resolver
     {
         if (isset(self::$instances[$className])) {
             return self::$instances[$className];
+        }
+
+        $is_valid = false;
+        if (is_subclass_of($className, CommonGLPI::class)) {
+            $is_valid = true;
+        }
+
+        if (!$is_valid) {
+            throw new InvalidArgumentException("Class $className is not a subclass of CommonGLPI");
         }
 
         return new $className();
