@@ -33,7 +33,6 @@
 namespace GlpiPlugin\Carbon\Controller;
 
 use CommonDBTM;
-use GlpiPlugin\Carbon\Dependency\DependencyTrait;
 use Glpi\Controller\AbstractController;
 use Glpi\Event;
 use Glpi\Exception\Http\BadRequestHttpException;
@@ -41,7 +40,7 @@ use Glpi\Http\Firewall;
 use Glpi\Http\RedirectResponse;
 use Glpi\Security\Attribute\SecurityStrategy;
 use GlpiPlugin\Carbon\CarbonEmission;
-use GlpiPlugin\Carbon\CommonAsset;
+use GlpiPlugin\Carbon\Dependency\DependencyTrait;
 use GlpiPlugin\Carbon\Impact\History\AbstractAsset;
 use GlpiPlugin\Carbon\Impact\Usage\Engine;
 use GlpiPlugin\Carbon\UsageImpact;

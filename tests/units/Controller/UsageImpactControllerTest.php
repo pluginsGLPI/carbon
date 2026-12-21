@@ -34,10 +34,10 @@ namespace GlpiPlugin\Carbon\Tests\Controller;
 
 use Computer as GlpiComputer;
 use Glpi\Exception\Http\AccessDeniedHttpException;
-use GlpiPlugin\Carbon\Dependency\Resolver;
 use Glpi\Exception\Http\BadRequestHttpException;
 use Glpi\Http\RedirectResponse;
 use GlpiPlugin\Carbon\Controller\UsageImpactController;
+use GlpiPlugin\Carbon\Dependency\Resolver;
 use GlpiPlugin\Carbon\Impact\History\Computer as ComputerHistory;
 use GlpiPlugin\Carbon\Tests\DbTestCase;
 use GlpiPlugin\Carbon\UsageImpact;
@@ -200,13 +200,15 @@ final class UsageImpactControllerTest extends DbTestCase
             'items_id' => $computer->getID(),
         ]);
 
-        Resolver::set(GlpiComputer::class,
+        Resolver::set(
+            GlpiComputer::class,
             $asset_mock = $this->createMock(GlpiComputer::class)
         );
         $asset_mock->expects($this->once())
             ->method('check')->with($computer->getID(), UPDATE);
 
-        Resolver::set(UsageImpact::class,
+        Resolver::set(
+            UsageImpact::class,
             $usage_impact_mock = $this->createMock(UsageImpact::class)
         );
         $usage_impact_mock->method('getID')->willReturn($usage_impact->getID());
@@ -221,7 +223,8 @@ final class UsageImpactControllerTest extends DbTestCase
         $usage_impact_mock->expects($this->once())
             ->method('check')->with($usage_impact->getID(), PURGE);
 
-        Resolver::set(ComputerHistory::class,
+        Resolver::set(
+            ComputerHistory::class,
             $gwp_impact_mock = $this->createMock(ComputerHistory::class)
         );
         $gwp_impact_mock->expects($this->once())

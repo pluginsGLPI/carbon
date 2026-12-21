@@ -39,7 +39,6 @@ use Glpi\Exception\Http\BadRequestHttpException;
 use Glpi\Http\Firewall;
 use Glpi\Http\RedirectResponse;
 use Glpi\Security\Attribute\SecurityStrategy;
-use GlpiPlugin\Carbon\CommonAsset;
 use GlpiPlugin\Carbon\Dependency\DependencyTrait;
 use GlpiPlugin\Carbon\EmbodiedImpact;
 use GlpiPlugin\Carbon\Impact\Embodied\Engine;

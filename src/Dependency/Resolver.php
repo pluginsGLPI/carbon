@@ -32,7 +32,6 @@
 
 namespace GlpiPlugin\Carbon\Dependency;
 
-
 class Resolver
 {
     private static array $instances = [];

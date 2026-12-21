@@ -207,13 +207,15 @@ final class EmbodiedImpactControllerTest extends DbTestCase
             'items_id' => $computer->getID(),
         ]);
 
-        Resolver::set(GlpiComputer::class,
+        Resolver::set(
+            GlpiComputer::class,
             $asset_mock = $this->createMock(GlpiComputer::class)
         );
         $asset_mock->expects($this->once())
             ->method('check')->with($computer->getID(), UPDATE);
 
-        Resolver::set(EmbodiedImpact::class,
+        Resolver::set(
+            EmbodiedImpact::class,
             $embodied_impact_mock = $this->createMock(EmbodiedImpact::class)
         );
         $embodied_impact_mock->method('getID')->willReturn($embodied_impact->getID());
