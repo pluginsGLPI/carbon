@@ -33,42 +33,83 @@
 namespace GlpiPlugin\Carbon\Dependency;
 
 use CommonGLPI;
+use Glpi\Application\Environment;
 use InvalidArgumentException;
+use RuntimeException;
 
+/**
+ * Resolve a class name to an instance of that class.
+ *
+ * Permits to inject specific instances for testing purposes, while ensuring that only allowed classes can be resolved.
+ */
 class Resolver
 {
     private static array $instances = [];
 
+    /**
+     * Configure the resolver to return a specific instance for a given class name.
+     * Useful for testing purposes to inject mock objects.
+     *
+     * @param string $className The class name for which to set the instance
+     * @param object $instance  The instance to return when resolving the class name
+     * @throws RuntimeException if trying to set an instance in a production environment
+     * @return void
+     */
     public static function set(
         string $className,
         object $instance
     ): void {
+        if (!Environment::get()->shouldEnableTestResources()) {
+            throw new RuntimeException("Cannot set instance for $className in production environment");
+        }
         self::$instances[$className] = $instance;
     }
 
     /**
+     * Get an instance of the specified class
+     *
      * @template T of object
      * @param class-string<T> $className
      * @return T
      */
     public static function get(string $className): object
     {
+        if (!self::isAllowedClass($className)) {
+            throw new InvalidArgumentException("Class $className is not aallowed to be resolved by Resolver");
+        }
+
         if (isset(self::$instances[$className])) {
             return self::$instances[$className];
         }
 
-        $is_valid = false;
-        if (is_subclass_of($className, CommonGLPI::class)) {
-            $is_valid = true;
-        }
-
-        if (!$is_valid) {
-            throw new InvalidArgumentException("Class $className is not a subclass of CommonGLPI");
-        }
-
+        // @phpstan-ignore glpi.forbidDynamicInstantiation (the class has been checked to be allowed)
         return new $className();
     }
 
+    /**
+     * Verifies if a class is allowed to be resolved by the Resolver.
+     *
+     * @param class-string $className the class name to verify
+     * @return bool true if the classname is whitelisted
+     */
+    private static function isAllowedClass(string $className): bool
+    {
+        if (is_subclass_of($className, CommonGLPI::class)) {
+            return true;
+        }
+
+        if (str_starts_with($className, 'GlpiPlugin\\Carbon\\')) {
+            return true;
+        }
+
+        return false;
+    }
+
+    /**
+     * Reset the forced instances.
+     * This is useful for testing purposes to ensure a clean state between tests.
+     * @return void
+     */
     public static function reset(): void
     {
         self::$instances = [];
