@@ -227,8 +227,6 @@ final class UsageImpactControllerTest extends DbTestCase
             ComputerHistory::class,
             $gwp_impact_mock = $this->createMock(ComputerHistory::class)
         );
-        $gwp_impact_mock->expects($this->once())
-            ->method('getItemtype')->willReturn(GlpiComputer::class);
 
         $gwp_impact_mock->expects($this->once())
             ->method('resetForItem')

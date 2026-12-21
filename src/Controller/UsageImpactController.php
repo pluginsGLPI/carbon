@@ -159,11 +159,6 @@ class UsageImpactController extends AbstractController
         // @var class-string<AbstractAsset> $gwp_impact_class
 
         $history = $this->resolve($gwp_impact_class);
-        // $asset_itemtype = $history->getItemtype();
-        // if (!is_a($asset_itemtype, CommonDBTM::class, true)) {
-        //     Session::addMessageAfterRedirect(__('Bad arguments.', 'carbon'), false, ERROR);
-        //     return new RedirectResponse(Html::getBackUrl());
-        // }
 
         $success = $history->resetForItem($items_id);
         $success &= $usage_impact->deleteByCriteria([
