@@ -32,12 +32,13 @@
 
 namespace GlpiPlugin\Carbon\Tests\Controller;
 
-use Computer;
+use Computer as GlpiComputer;
 use Glpi\Exception\Http\AccessDeniedHttpException;
 use Glpi\Exception\Http\BadRequestHttpException;
 use Glpi\Http\RedirectResponse;
 use GlpiPlugin\Carbon\Controller\UsageImpactController;
 use GlpiPlugin\Carbon\Tests\DbTestCase;
+use GlpiPlugin\Carbon\UsageImpact;
 use GlpiPlugin\Carbon\UsageInfo;
 use Html;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -130,7 +131,7 @@ final class UsageImpactControllerTest extends DbTestCase
         $_SESSION['glpiactiveprofile'][UsageInfo::$rightname] = READ;
 
         $request = Request::create('/', 'POST', [
-            'itemtype' => Computer::class,
+            'itemtype' => GlpiComputer::class,
             'items_id' => '1',
         ]);
 
@@ -172,6 +173,35 @@ final class UsageImpactControllerTest extends DbTestCase
         $this->assertInstanceOf(RedirectResponse::class, $response);
         $this->assertCount(1, $_SESSION['MESSAGE_AFTER_REDIRECT'][ERROR]);
         $this->assertEquals('Bad arguments.', $this->getSessionMessage());
+        $_SESSION['MESSAGE_AFTER_REDIRECT'] = [];
+    }
+
+    public function test_reset_succeeds(): void
+    {
+        $this->login('glpi', 'glpi');
+
+        $computer = $this->createItem(GlpiComputer::class);
+        $embodiedImpact = $this->createItem(UsageImpact::class, [
+            'itemtype' => GlpiComputer::class,
+            'items_id' => $computer->getID(),
+        ]);
+
+        $request = Request::create('/', 'POST', [
+            'itemtype' => GlpiComputer::class,
+            'items_id' => $computer->getID(),
+        ]);
+
+        $response = $this->callPrivateMethod(new UsageImpactController(), 'reset', $request);
+
+        $this->assertInstanceOf(RedirectResponse::class, $response);
+        $this->assertCount(0, $_SESSION['MESSAGE_AFTER_REDIRECT'][ERROR] ?? []);
+        $this->assertCount(0, $_SESSION['MESSAGE_AFTER_REDIRECT'][INFO] ?? []);
+        $embodiedImpact = new UsageImpact();
+        $embodiedImpact->getFromDBByCrit([
+            'itemtype' => GlpiComputer::class,
+            'items_id' => $computer->getID(),
+        ]);
+        $this->assertTrue($embodiedImpact->isNewItem());
         $_SESSION['MESSAGE_AFTER_REDIRECT'] = [];
     }
 }
