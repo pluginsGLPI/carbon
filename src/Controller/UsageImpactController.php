@@ -33,6 +33,7 @@
 namespace GlpiPlugin\Carbon\Controller;
 
 use CommonDBTM;
+use GlpiPlugin\Carbon\Dependency\DependencyTrait;
 use Glpi\Controller\AbstractController;
 use Glpi\Event;
 use Glpi\Exception\Http\BadRequestHttpException;
@@ -53,6 +54,8 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class UsageImpactController extends AbstractController
 {
+    use DependencyTrait;
+
     #[SecurityStrategy(Firewall::STRATEGY_AUTHENTICATED)]
     #[Route(
         path: 'front/usageimpact.form.php',
@@ -130,13 +133,16 @@ class UsageImpactController extends AbstractController
             Session::addMessageAfterRedirect(__('Bad arguments.', 'carbon'), false, ERROR);
             return new RedirectResponse(Html::getBackUrl());
         }
+        // @var class-string<CommonDBTM> $itemtype
+        $item = $this->resolve($itemtype);
+        $item->check($items_id, UPDATE);
 
         if (!UsageImpact::canPurge()) {
             Session::addMessageAfterRedirect(__('Reset denied.', 'carbon'), false, ERROR);
             return new RedirectResponse(Html::getBackUrl());
         }
 
-        $usage_impact = new UsageImpact();
+        $usage_impact = $this->resolve(UsageImpact::class);
         $usage_impact->getFromDBByCrit([
             'itemtype' => $itemtype,
             'items_id' => $items_id,
@@ -145,23 +151,28 @@ class UsageImpactController extends AbstractController
             $usage_impact->check($usage_impact->getID(), PURGE);
         }
 
-        $gwp_impact_class = '\\GlpiPlugin\\Carbon\\Impact\\History\\' . $itemtype;
+        // @var class-string<AbstractAsset> $gwp_impact_class
+        $gwp_impact_class = 'GlpiPlugin\\Carbon\\Impact\\History\\' . $itemtype;
         if (!class_exists($gwp_impact_class) || !is_subclass_of($gwp_impact_class, AbstractAsset::class)) {
             Session::addMessageAfterRedirect(__('Bad arguments.', 'carbon'), false, ERROR);
             return new RedirectResponse(Html::getBackUrl());
         }
+        // @var class-string<AbstractAsset> $gwp_impact_class
 
-        $history = new $gwp_impact_class();
+        $history = $this->resolve($gwp_impact_class);
+        /** @var class-string<CommonDBTM> $asset_itemtype */
         $asset_itemtype = $history->getItemtype();
         if (!is_a($asset_itemtype, CommonDBTM::class, true)) {
             Session::addMessageAfterRedirect(__('Bad arguments.', 'carbon'), false, ERROR);
             return new RedirectResponse(Html::getBackUrl());
         }
 
-        $item = new $asset_itemtype();
-        $item->check($items_id, UPDATE);
-
-        if (!CommonAsset::deleteUsageImpact($item)) {
+        $success = $history->resetForItem($items_id);
+        $success &= $usage_impact->deleteByCriteria([
+            'itemtype' => $itemtype,
+            'items_id' => $items_id,
+        ]);
+        if (!$success) {
             Session::addMessageAfterRedirect(__('Reset failed.', 'carbon'), false, ERROR);
         }
 

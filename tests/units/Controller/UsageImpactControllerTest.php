@@ -34,9 +34,11 @@ namespace GlpiPlugin\Carbon\Tests\Controller;
 
 use Computer as GlpiComputer;
 use Glpi\Exception\Http\AccessDeniedHttpException;
+use GlpiPlugin\Carbon\Dependency\Resolver;
 use Glpi\Exception\Http\BadRequestHttpException;
 use Glpi\Http\RedirectResponse;
 use GlpiPlugin\Carbon\Controller\UsageImpactController;
+use GlpiPlugin\Carbon\Impact\History\Computer as ComputerHistory;
 use GlpiPlugin\Carbon\Tests\DbTestCase;
 use GlpiPlugin\Carbon\UsageImpact;
 use GlpiPlugin\Carbon\UsageInfo;
@@ -99,8 +101,10 @@ final class UsageImpactControllerTest extends DbTestCase
         $this->login('glpi', 'glpi');
         $_SESSION['glpiactiveprofile'][UsageInfo::$rightname] = READ;
 
+        $glpi_computer = $this->createItem(GlpiComputer::class);
+
         $response = (new UsageImpactController())->handle(
-            Request::create('/', 'POST', ['reset_all' => '1'])
+            Request::create('/', 'POST', ['reset_all' => $glpi_computer->getID()])
         );
 
         $this->assertInstanceOf(RedirectResponse::class, $response);
@@ -130,9 +134,11 @@ final class UsageImpactControllerTest extends DbTestCase
         $this->login('glpi', 'glpi');
         $_SESSION['glpiactiveprofile'][UsageInfo::$rightname] = READ;
 
+        $glpi_computer = $this->createItem(GlpiComputer::class);
+
         $request = Request::create('/', 'POST', [
             'itemtype' => GlpiComputer::class,
-            'items_id' => '1',
+            'items_id' => $glpi_computer->getID(),
         ]);
 
         $response = $this->callPrivateMethod(new UsageImpactController(), 'reset', $request);
@@ -178,10 +184,13 @@ final class UsageImpactControllerTest extends DbTestCase
 
     public function test_reset_succeeds(): void
     {
+        /**
+         * Prepare the test environment
+         */
         $this->login('glpi', 'glpi');
 
         $computer = $this->createItem(GlpiComputer::class);
-        $embodiedImpact = $this->createItem(UsageImpact::class, [
+        $usage_impact = $this->createItem(UsageImpact::class, [
             'itemtype' => GlpiComputer::class,
             'items_id' => $computer->getID(),
         ]);
@@ -191,17 +200,55 @@ final class UsageImpactControllerTest extends DbTestCase
             'items_id' => $computer->getID(),
         ]);
 
+        Resolver::set(GlpiComputer::class,
+            $asset_mock = $this->createMock(GlpiComputer::class)
+        );
+        $asset_mock->expects($this->once())
+            ->method('check')->with($computer->getID(), UPDATE);
+
+        Resolver::set(UsageImpact::class,
+            $usage_impact_mock = $this->createMock(UsageImpact::class)
+        );
+        $usage_impact_mock->method('getID')->willReturn($usage_impact->getID());
+        $usage_impact_mock->expects($this->once())
+            ->method('getFromDBByCrit')
+            ->with([
+                'itemtype' => GlpiComputer::class,
+                'items_id' => $computer->getID(),
+            ])
+            ->willReturn(true);
+        $usage_impact_mock->method('isNewItem')->willReturn(false);
+        $usage_impact_mock->expects($this->once())
+            ->method('check')->with($usage_impact->getID(), PURGE);
+
+        Resolver::set(ComputerHistory::class,
+            $gwp_impact_mock = $this->createMock(ComputerHistory::class)
+        );
+        $gwp_impact_mock->expects($this->once())
+            ->method('getItemtype')->willReturn(GlpiComputer::class);
+
+        $gwp_impact_mock->expects($this->once())
+            ->method('resetForItem')
+            ->with($computer->getID())
+            ->willReturn(true);
+        $usage_impact_mock->expects($this->once())
+            ->method('deleteByCriteria')
+            ->with([
+                'itemtype' => GlpiComputer::class,
+                'items_id' => $computer->getID(),
+            ])
+            ->willReturn(true);
+
+        /**
+         * Do the test
+         */
         $response = $this->callPrivateMethod(new UsageImpactController(), 'reset', $request);
 
+        /**
+         * Assert the results
+         */
         $this->assertInstanceOf(RedirectResponse::class, $response);
         $this->assertCount(0, $_SESSION['MESSAGE_AFTER_REDIRECT'][ERROR] ?? []);
         $this->assertCount(0, $_SESSION['MESSAGE_AFTER_REDIRECT'][INFO] ?? []);
-        $embodiedImpact = new UsageImpact();
-        $embodiedImpact->getFromDBByCrit([
-            'itemtype' => GlpiComputer::class,
-            'items_id' => $computer->getID(),
-        ]);
-        $this->assertTrue($embodiedImpact->isNewItem());
-        $_SESSION['MESSAGE_AFTER_REDIRECT'] = [];
     }
 }
