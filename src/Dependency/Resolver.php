@@ -75,7 +75,7 @@ class Resolver
     public static function get(string $className): object
     {
         if (!self::isAllowedClass($className)) {
-            throw new InvalidArgumentException("Class $className is not aallowed to be resolved by Resolver");
+            throw new InvalidArgumentException("Class $className is not allowed to be resolved by Resolver");
         }
 
         if (isset(self::$instances[$className])) {
