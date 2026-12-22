@@ -119,7 +119,7 @@ class UsageImpactController extends AbstractController
     private function reset(Request $request): Response
     {
         if (!$request->request->has('itemtype') || !$request->request->has('items_id')) {
-            Session::addMessageAfterRedirect(__('Missing arguments in request.', 'carbon'), false, ERROR);
+            Session::addMessageAfterRedirect(__('Missing arguments in the request.', 'carbon'), false, ERROR);
             return new RedirectResponse(Html::getBackUrl());
         }
 
@@ -166,7 +166,7 @@ class UsageImpactController extends AbstractController
     private function calculate(Request $request): Response
     {
         if (!$request->request->has('itemtype') || !$request->request->has('items_id')) {
-            Session::addMessageAfterRedirect(__('Missing arguments in request.', 'carbon'), false, ERROR);
+            Session::addMessageAfterRedirect(__('Missing arguments in the request.', 'carbon'), false, ERROR);
             return new RedirectResponse(Html::getBackUrl());
         }
 
