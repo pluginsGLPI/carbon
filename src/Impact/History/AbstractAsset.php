@@ -95,6 +95,10 @@ abstract class AbstractAsset extends CommonDBTM implements AssetInterface
     #[Override]
     abstract public static function getEngine(CommonDBTM $item): EngineInterface;
 
+    /**
+     * Get the itemtype of the asset being historized
+     * @return class-string<CommonDBTM>
+     */
     public function getItemtype(): string
     {
         return static::$itemtype;
@@ -173,7 +177,7 @@ abstract class AbstractAsset extends CommonDBTM implements AssetInterface
      * Historize environmental impact data of an asset
      * Days interval is [$start_date, $end_date[
      *
-     * @param int  $id
+     * @param int      $id
      * @param DateTime $start_date First date to compute (if not set, use the latest date found in DB)
      * @param DateTime $end_date   Last date to compute (if not set use now - 1 day)
      * @return int     count of generated entries

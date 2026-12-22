@@ -48,6 +48,7 @@ use GlpiPlugin\Carbon\CarbonIntensity;
 use GlpiPlugin\Carbon\ComputerType;
 use GlpiPlugin\Carbon\ComputerUsageProfile;
 use GlpiPlugin\Carbon\DataTracking\AbstractTracked;
+use GlpiPlugin\Carbon\Dependency\Resolver as DependencyResolver;
 use GlpiPlugin\Carbon\Location;
 use GlpiPlugin\Carbon\Source;
 use GlpiPlugin\Carbon\Source_Zone;
@@ -87,6 +88,7 @@ class CommonTestCase extends TestCase
 
     protected function tearDown(): void
     {
+        // Clear logs
         $logs = ['php-errors.log', 'sql-errors.log'];
         foreach ($logs as $log) {
             if (!file_exists(GLPI_LOG_DIR . '/' . $log)) {
@@ -96,6 +98,14 @@ class CommonTestCase extends TestCase
             $log_content = file_get_contents(GLPI_LOG_DIR . "/$log");
             $this->assertEquals('', $log_content, "log not empty");
         }
+
+        // Clear Dependency Resolver instances
+        DependencyResolver::reset();
+
+        // Clear session messages
+        $_SESSION['MESSAGE_AFTER_REDIRECT'] = [];
+
+        parent::tearDown();
     }
 
     protected function resetGLPILogs()
@@ -463,25 +473,13 @@ class CommonTestCase extends TestCase
 
     protected function getSessionMessage(): string
     {
-        if (
-            isset($_SESSION['MESSAGE_AFTER_REDIRECT'][INFO])
-            || isset($_SESSION['MESSAGE_AFTER_REDIRECT'][WARNING])
-            || isset($_SESSION['MESSAGE_AFTER_REDIRECT'][ERROR])
-        ) {
-            return '';
-        }
+        $messages = array_merge(
+            $_SESSION['MESSAGE_AFTER_REDIRECT'][INFO] ?? [],
+            $_SESSION['MESSAGE_AFTER_REDIRECT'][WARNING] ?? [],
+            $_SESSION['MESSAGE_AFTER_REDIRECT'][ERROR] ?? []
+        );
 
-        $messages = '';
-        if (isset($_SESSION['MESSAGE_AFTER_REDIRECT'][INFO])) {
-            $messages .= implode(' ', $_SESSION['MESSAGE_AFTER_REDIRECT'][INFO]);
-        }
-        if (isset($_SESSION['MESSAGE_AFTER_REDIRECT'][WARNING])) {
-            $messages .= ' ' . implode(' ', $_SESSION['MESSAGE_AFTER_REDIRECT'][WARNING]);
-        }
-        if (isset($_SESSION['MESSAGE_AFTER_REDIRECT'][ERROR])) {
-            $messages .= ' ' . implode(' ', $_SESSION['MESSAGE_AFTER_REDIRECT'][ERROR]);
-        }
-        return $messages;
+        return implode(' ', $messages);
     }
 
     /**

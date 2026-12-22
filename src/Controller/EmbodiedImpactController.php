@@ -39,6 +39,7 @@ use Glpi\Exception\Http\BadRequestHttpException;
 use Glpi\Http\Firewall;
 use Glpi\Http\RedirectResponse;
 use Glpi\Security\Attribute\SecurityStrategy;
+use GlpiPlugin\Carbon\Dependency\DependencyTrait;
 use GlpiPlugin\Carbon\EmbodiedImpact;
 use GlpiPlugin\Carbon\Impact\Embodied\Engine;
 use Html;
@@ -49,6 +50,8 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class EmbodiedImpactController extends AbstractController
 {
+    use DependencyTrait;
+
     #[SecurityStrategy(Firewall::STRATEGY_AUTHENTICATED)]
     #[Route(
         path: 'front/embodiedimpact.form.php',
@@ -111,29 +114,42 @@ class EmbodiedImpactController extends AbstractController
 
     private function reset(Request $request): Response
     {
-        if (!$request->request->has('id')) {
+        if (!$request->request->has('itemtype') || !$request->request->has('items_id')) {
             Session::addMessageAfterRedirect(__('Missing arguments in the request.', 'carbon'), false, ERROR);
             return new RedirectResponse(Html::getBackUrl());
         }
+
+        $itemtype = $request->request->getString('itemtype');
+        $items_id = $request->request->getInt('items_id');
+
+        if (!is_a($itemtype, CommonDBTM::class, true)) {
+            Session::addMessageAfterRedirect(__('Bad arguments.', 'carbon'), false, ERROR);
+            return new RedirectResponse(Html::getBackUrl());
+        }
+        // @var class-string<CommonDBTM> $itemtype
+        $item = $this->resolve($itemtype);
+        $item->check($items_id, UPDATE);
 
         if (!EmbodiedImpact::canPurge()) {
             Session::addMessageAfterRedirect(__('Reset denied.', 'carbon'), false, ERROR);
             return new RedirectResponse(Html::getBackUrl());
         }
 
-        $embodied_impact = new EmbodiedImpact();
-        $embodied_impact->check($request->request->getInt('id'), PURGE);
-
-        $itemtype = $embodied_impact->fields['itemtype'];
-        if (!is_a($itemtype, CommonDBTM::class, true)) {
-            Session::addMessageAfterRedirect(__('Bad arguments.', 'carbon'), false, ERROR);
-            return new RedirectResponse(Html::getBackUrl());
+        $embodied_impact = $this->resolve(EmbodiedImpact::class);
+        $embodied_impact->getFromDBByCrit([
+            'itemtype' => $itemtype,
+            'items_id' => $items_id,
+        ]);
+        if (!$embodied_impact->isNewItem()) {
+            $embodied_impact->check($embodied_impact->getID(), PURGE);
         }
 
-        $item = new $itemtype();
-        $item->check((int) $embodied_impact->fields['items_id'], UPDATE);
+        $success = $embodied_impact->deleteByCriteria([
+            'itemtype' => $itemtype,
+            'items_id' => $items_id,
+        ]);
 
-        if (!$embodied_impact->delete($embodied_impact->fields)) {
+        if (!$success) {
             Session::addMessageAfterRedirect(__('Reset failed.', 'carbon'), false, ERROR);
         }
 

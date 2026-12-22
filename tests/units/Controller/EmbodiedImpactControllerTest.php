@@ -32,10 +32,12 @@
 
 namespace GlpiPlugin\Carbon\Tests\Controller;
 
+use Computer as GlpiComputer;
 use Glpi\Exception\Http\AccessDeniedHttpException;
 use Glpi\Exception\Http\BadRequestHttpException;
 use Glpi\Http\RedirectResponse;
 use GlpiPlugin\Carbon\Controller\EmbodiedImpactController;
+use GlpiPlugin\Carbon\Dependency\Resolver;
 use GlpiPlugin\Carbon\EmbodiedImpact;
 use GlpiPlugin\Carbon\Tests\DbTestCase;
 use Html;
@@ -97,8 +99,10 @@ final class EmbodiedImpactControllerTest extends DbTestCase
         $this->login('glpi', 'glpi');
         $_SESSION['glpiactiveprofile'][EmbodiedImpact::$rightname] = READ;
 
+        $glpi_computer = $this->createItem(GlpiComputer::class);
+
         $response = (new EmbodiedImpactController())->handle(
-            Request::create('/', 'POST', ['reset_all' => '1'])
+            Request::create('/', 'POST', ['reset_all' => $glpi_computer->getID()])
         );
 
         $this->assertInstanceOf(RedirectResponse::class, $response);
@@ -126,8 +130,11 @@ final class EmbodiedImpactControllerTest extends DbTestCase
         $this->login('glpi', 'glpi');
         $_SESSION['glpiactiveprofile'][EmbodiedImpact::$rightname] = READ;
 
+        $glpi_computer = $this->createItem(GlpiComputer::class);
+
         $request = Request::create('/', 'POST', [
-            'id' => '1',
+            'itemtype' => GlpiComputer::class,
+            'items_id' => $glpi_computer->getID(),
         ]);
 
         $response = $this->callPrivateMethod(new EmbodiedImpactController(), 'reset', $request);
@@ -135,6 +142,114 @@ final class EmbodiedImpactControllerTest extends DbTestCase
         $this->assertInstanceOf(RedirectResponse::class, $response);
         $this->assertCount(1, $_SESSION['MESSAGE_AFTER_REDIRECT'][ERROR]);
         $_SESSION['MESSAGE_AFTER_REDIRECT'] = [];
+    }
+
+    public function test_reset_denies_invalid_request(): void
+    {
+        $this->login('glpi', 'glpi');
+
+        $request = Request::create('/', 'POST', [
+            'items_id' => '1',
+        ]);
+
+        $response = $this->callPrivateMethod(new EmbodiedImpactController(), 'reset', $request);
+
+        $this->assertInstanceOf(RedirectResponse::class, $response);
+        $this->assertCount(1, $_SESSION['MESSAGE_AFTER_REDIRECT'][ERROR]);
+        $this->assertEquals('Missing arguments in the request.', $this->getSessionMessage());
+        $_SESSION['MESSAGE_AFTER_REDIRECT'] = [];
+
+        $request = Request::create('/', 'POST', [
+            'itemtype' => GlpiComputer::class,
+        ]);
+
+        $response = $this->callPrivateMethod(new EmbodiedImpactController(), 'reset', $request);
+
+        $this->assertInstanceOf(RedirectResponse::class, $response);
+        $this->assertCount(1, $_SESSION['MESSAGE_AFTER_REDIRECT'][ERROR]);
+        $this->assertEquals('Missing arguments in the request.', $this->getSessionMessage());
+        $_SESSION['MESSAGE_AFTER_REDIRECT'] = [];
+    }
+
+
+    public function test_reset_denies_unknown_asset_Type(): void
+    {
+        $this->login('glpi', 'glpi');
+
+        $request = Request::create('/', 'POST', [
+            'itemtype' => 'InvalidAsset',
+            'items_id' => '1',
+        ]);
+
+        $response = $this->callPrivateMethod(new EmbodiedImpactController(), 'reset', $request);
+
+        $this->assertInstanceOf(RedirectResponse::class, $response);
+        $this->assertCount(1, $_SESSION['MESSAGE_AFTER_REDIRECT'][ERROR]);
+        $this->assertEquals('Bad arguments.', $this->getSessionMessage());
+        $_SESSION['MESSAGE_AFTER_REDIRECT'] = [];
+    }
+
+    public function test_reset_succeeds(): void
+    {
+        /**
+         * Prepare the test environment
+         */
+        $this->login('glpi', 'glpi');
+
+        $computer = $this->createItem(GlpiComputer::class);
+        $embodied_impact = $this->createItem(EmbodiedImpact::class, [
+            'itemtype' => GlpiComputer::class,
+            'items_id' => $computer->getID(),
+        ]);
+
+        $request = Request::create('/', 'POST', [
+            'itemtype' => GlpiComputer::class,
+            'items_id' => $computer->getID(),
+        ]);
+
+        Resolver::set(
+            GlpiComputer::class,
+            $asset_mock = $this->createMock(GlpiComputer::class)
+        );
+        $asset_mock->expects($this->once())
+            ->method('check')->with($computer->getID(), UPDATE);
+
+        Resolver::set(
+            EmbodiedImpact::class,
+            $embodied_impact_mock = $this->createMock(EmbodiedImpact::class)
+        );
+        $embodied_impact_mock->method('getID')->willReturn($embodied_impact->getID());
+        $embodied_impact_mock->expects($this->once())
+            ->method('getFromDBByCrit')
+            ->with([
+                'itemtype' => GlpiComputer::class,
+                'items_id' => $computer->getID(),
+            ])
+            ->willReturn(true);
+        $embodied_impact_mock->expects($this->once())
+            ->method('isNewItem')
+            ->willReturn(false);
+        $embodied_impact_mock->expects($this->once())
+            ->method('check')->with($embodied_impact->getID(), PURGE);
+        $embodied_impact_mock->expects($this->once())
+            ->method('deleteByCriteria')
+            ->with([
+                'itemtype' => GlpiComputer::class,
+                'items_id' => $computer->getID(),
+            ])
+            ->willReturn(true);
+
+        /**
+         * Do the test
+         */
+        $response = $this->callPrivateMethod(new EmbodiedImpactController(), 'reset', $request);
+
+        /**
+         * Assert the results
+         */
+        $this->assertInstanceOf(RedirectResponse::class, $response);
+        $this->assertCount(0, $_SESSION['MESSAGE_AFTER_REDIRECT'][ERROR] ?? []);
+        $this->assertCount(0, $_SESSION['MESSAGE_AFTER_REDIRECT'][INFO] ?? []);
     }
 
     public function test_calculate_returns_redirect_when_arguments_are_missing(): void
