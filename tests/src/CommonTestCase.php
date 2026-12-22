@@ -473,24 +473,12 @@ class CommonTestCase extends TestCase
 
     protected function getSessionMessage(): string
     {
-        if (
-            !isset($_SESSION['MESSAGE_AFTER_REDIRECT'][INFO])
-            && !isset($_SESSION['MESSAGE_AFTER_REDIRECT'][WARNING])
-            && !isset($_SESSION['MESSAGE_AFTER_REDIRECT'][ERROR])
-        ) {
-            return '';
-        }
+        $messages = array_merge(
+            $_SESSION['MESSAGE_AFTER_REDIRECT'][INFO] ?? [],
+            $_SESSION['MESSAGE_AFTER_REDIRECT'][WARNING] ?? [],
+            $_SESSION['MESSAGE_AFTER_REDIRECT'][ERROR] ?? []
+        );
 
-        $messages = [];
-        if (isset($_SESSION['MESSAGE_AFTER_REDIRECT'][INFO])) {
-            $messages += $_SESSION['MESSAGE_AFTER_REDIRECT'][INFO];
-        }
-        if (isset($_SESSION['MESSAGE_AFTER_REDIRECT'][WARNING])) {
-            $messages += $_SESSION['MESSAGE_AFTER_REDIRECT'][WARNING];
-        }
-        if (isset($_SESSION['MESSAGE_AFTER_REDIRECT'][ERROR])) {
-            $messages += $_SESSION['MESSAGE_AFTER_REDIRECT'][ERROR];
-        }
         return implode(' ', $messages);
     }
 
