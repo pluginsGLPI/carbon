@@ -156,7 +156,7 @@ final class EmbodiedImpactControllerTest extends DbTestCase
 
         $this->assertInstanceOf(RedirectResponse::class, $response);
         $this->assertCount(1, $_SESSION['MESSAGE_AFTER_REDIRECT'][ERROR]);
-        $this->assertEquals('Missing arguments in request.', $this->getSessionMessage());
+        $this->assertEquals('Missing arguments in the request.', $this->getSessionMessage());
         $_SESSION['MESSAGE_AFTER_REDIRECT'] = [];
 
         $request = Request::create('/', 'POST', [
@@ -167,7 +167,7 @@ final class EmbodiedImpactControllerTest extends DbTestCase
 
         $this->assertInstanceOf(RedirectResponse::class, $response);
         $this->assertCount(1, $_SESSION['MESSAGE_AFTER_REDIRECT'][ERROR]);
-        $this->assertEquals('Missing arguments in request.', $this->getSessionMessage());
+        $this->assertEquals('Missing arguments in the request.', $this->getSessionMessage());
         $_SESSION['MESSAGE_AFTER_REDIRECT'] = [];
     }
 
