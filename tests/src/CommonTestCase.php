@@ -41,7 +41,6 @@ use DateInterval;
 use DateTime;
 use DateTimeInterface;
 use Entity;
-use Glpi\Asset\Asset_PeripheralAsset;
 use Glpi\Inventory\Conf;
 use GlpiPlugin\Carbon\CarbonEmission;
 use GlpiPlugin\Carbon\CarbonIntensity;
@@ -169,8 +168,6 @@ class CommonTestCase extends TestCase
     protected function createItem(string $itemtype, array $input = []): CommonDBTM
     {
         global $DB;
-
-        $this->handleDeprecations($itemtype, $input);
 
         /** @var CommonDBTM */
         $item = new $itemtype();
@@ -482,26 +479,6 @@ class CommonTestCase extends TestCase
             $messages .= ' ' . implode(' ', $_SESSION['MESSAGE_AFTER_REDIRECT'][ERROR]);
         }
         return $messages;
-    }
-
-    /**
-     * Handle deprecations in GLPI
-     * Helps to make unit tests without deprecations warnings, accross 2 version of GLPI
-     */
-    private function handleDeprecations(&$itemtype, &$input): void
-    {
-        if (version_compare(GLPI_VERSION, '11.0.0-beta') >= 0) {
-            if ($itemtype === \Computer_Item::class) {
-                $itemtype = Asset_PeripheralAsset::class;
-                $input['itemtype_asset'] = GlpiComputer::class;
-                $input['items_id_asset'] = $input['computers_id'];
-                $input['itemtype_peripheral'] = $input['itemtype'];
-                $input['items_id_peripheral'] = $input['items_id'];
-                unset($input['computers_id']);
-                unset($input['itemtype']);
-                unset($input['items_id']);
-            }
-        }
     }
 
     protected function importInventory(array $files)
