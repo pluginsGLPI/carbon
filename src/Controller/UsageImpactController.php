@@ -156,7 +156,6 @@ class UsageImpactController extends AbstractController
             Session::addMessageAfterRedirect(__('Bad arguments.', 'carbon'), false, ERROR);
             return new RedirectResponse(Html::getBackUrl());
         }
-        // @var class-string<AbstractAsset> $gwp_impact_class
 
         $history = $this->resolve($gwp_impact_class);
 
