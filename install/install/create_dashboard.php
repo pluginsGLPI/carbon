@@ -29,6 +29,7 @@
  *
  * -------------------------------------------------------------------------
  */
+
 use Glpi\Dashboard\Dashboard;
 use Glpi\Dashboard\Item as DashboardItem;
 use Glpi\Dashboard\Right as DashboardRight;
@@ -72,16 +73,7 @@ foreach ($cards as $card) {
         // The card already exists
         continue;
     }
-    $item->addForDashboard($dashboard->fields['id'], [[
-        'card_id'      => $card['card_id'],
-        'gridstack_id' => $card['gridstack_id'],
-        'x'            => $card['x'],
-        'y'            => $card['y'],
-        'width'        => $card['width'],
-        'height'       => $card['height'],
-        'card_options' => $card['card_options'],
-    ],
-    ]);
+    DashboardItem::addForDashboard($dashboard->fields['id'], [$card]);
 }
 
 // Configure rights

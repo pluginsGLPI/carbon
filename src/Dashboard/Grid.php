@@ -32,7 +32,6 @@
 
 namespace GlpiPlugin\Carbon\Dashboard;
 
-use Glpi\Dashboard\Dashboard;
 use Glpi\Dashboard\Filter;
 use GlpiPlugin\Carbon\Config;
 use GlpiPlugin\Carbon\Impact\Type;
@@ -44,9 +43,6 @@ use Session;
 use function Safe\file_get_contents;
 use function Safe\json_decode;
 
-/**
- * @phpstan-import-type DashboardConfigDescription from Dashboard
- */
 class Grid
 {
     /**
@@ -233,7 +229,7 @@ class Grid
     /**
      * Return default dashboards data.
      *
-     * @return DashboardConfigDescription
+     * @return null|array
      */
     public static function getDefaults(?array $defaults = null): ?array
     {
