@@ -55,3 +55,13 @@ jobs:
               exit 1
             fi
           done
+
+  coverage-report:
+    if: github.event_name == 'pull_request'
+    needs: "ci"
+    uses: "glpi-project/plugin-ci-workflows/.github/workflows/coverage-report.yml@v1"
+    with:
+      plugin-key: "carbon"
+      bot-client-id: "${{ vars.GLPI_PROJECT_BOT_CLIENT_ID }}"
+    secrets:
+      bot-private-key: "${{ secrets.GLPI_PROJECT_BOT_PRIVATE_KEY }}"
