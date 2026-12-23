@@ -33,8 +33,8 @@
 namespace GlpiPlugin\Carbon\Engine\V1\Tests;
 
 use Computer as GlpiComputer;
-use Computer_Item;
 use DateTime;
+use Glpi\Asset\Asset_PeripheralAsset;
 use GlpiPlugin\Carbon\ComputerUsageProfile;
 use GlpiPlugin\Carbon\Engine\V1\Monitor;
 use GlpiPlugin\Carbon\MonitorType;
@@ -73,10 +73,11 @@ class MonitorTest extends EngineTestCase
             'plugin_carbon_computerusageprofiles_id' => $profile->getID(),
         ]);
         $monitor = $this->createItem(GlpiMonitor::class);
-        $computer_item = $this->createItem(Computer_Item::class, [
-            'computers_id' => $computer->getID(),
-            'itemtype'     => $monitor->getType(),
-            'items_id'     => $monitor->getID(),
+        $computer_item = $this->createItem(Asset_PeripheralAsset::class, [
+            'itemtype_asset'      => GlpiComputer::class,
+            'items_id_asset'      => $computer->getID(),
+            'itemtype_peripheral' => $monitor->getType(),
+            'items_id_peripheral' => $monitor->getID(),
         ]);
 
         $engine = new Monitor($monitor);
@@ -104,10 +105,11 @@ class MonitorTest extends EngineTestCase
         $item = $this->createItem(static::$itemtype_class, [
             static::$model_class::getForeignKeyField() => $model->getID(),
         ]);
-        $computer_item = $this->createItem(Computer_Item::class, [
-            'computers_id' => $computer->getID(),
-            'itemtype' => $item->getType(),
-            'items_id' => $item->getID(),
+        $computer_item = $this->createItem(Asset_PeripheralAsset::class, [
+            'itemtype_asset'      => GlpiComputer::class,
+            'items_id_asset'      => $computer->getID(),
+            'itemtype_peripheral' => $item->getType(),
+            'items_id_peripheral' => $item->getID(),
         ]);
         $engine = new static::$engine_class($item);
         yield 'item in worked day' => [
@@ -133,10 +135,11 @@ class MonitorTest extends EngineTestCase
         $item = $this->createItem(static::$itemtype_class, [
             static::$model_class::getForeignKeyField() => $model->getID(),
         ]);
-        $computer_item = $this->createItem(Computer_Item::class, [
-            'computers_id' => $computer->getID(),
-            'itemtype' => $item->getType(),
-            'items_id' => $item->getID(),
+        $computer_item = $this->createItem(Asset_PeripheralAsset::class, [
+            'itemtype_asset'      => GlpiComputer::class,
+            'items_id_asset'      => $computer->getID(),
+            'itemtype_peripheral' => $item->getType(),
+            'items_id_peripheral' => $item->getID(),
         ]);
         $engine = new static::$engine_class($item);
         yield 'item in week end' => [
@@ -182,10 +185,11 @@ class MonitorTest extends EngineTestCase
             'locations_id' => $computer->fields['locations_id'],
             'monitortypes_id' => $glpi_monitor_type->getID(),
         ]);
-        $computer_item = $this->createItem(Computer_Item::class, [
-            'computers_id' => $computer->getID(),
-            'itemtype'     => $monitor->getType(),
-            'items_id'     => $monitor->getID(),
+        $computer_item = $this->createItem(Asset_PeripheralAsset::class, [
+            'itemtype_asset'      => GlpiComputer::class,
+            'items_id_asset'      => $computer->getID(),
+            'itemtype_peripheral' => $monitor->getType(),
+            'items_id_peripheral' => $monitor->getID(),
         ]);
 
         /* 8 hours * 31 Watts */
