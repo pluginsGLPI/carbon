@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 05:18+0000\n"
+"POT-Creation-Date: 2026-12-25 05:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,58 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: templates/computertype.html.twig
+msgid ""
+"This power value is used as default when the power of a computer model is "
+"unknown"
+msgstr ""
+
+#: templates/computertype.html.twig templates/monitortype.html.twig
+#: templates/networkequipmenttype.html.twig
+msgid "Power"
+msgid_plural "Powers"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/computertype.html.twig src/ComputerType.php:82
+#: src/SearchOptions.php:306
+msgid "Category"
+msgstr ""
+
+#: templates/computertype.html.twig templates/monitortype.html.twig
+#: templates/networkequipmenttype.html.twig
+msgid "Do not evaluate"
+msgstr ""
+
+#: templates/abstractmodel.html.twig
+msgid ""
+"The impacts below shall include the manufacturing, disposal and recycling "
+"processes only."
+msgstr ""
+
+#: templates/abstractmodel.html.twig
+msgid "Take care of the expected units before setting an impact."
+msgstr ""
+
+#: templates/abstractmodel.html.twig
+msgid "Data quality"
+msgstr ""
+
+#: templates/abstractmodel.html.twig
+msgid "Data source"
+msgstr ""
+
+#: templates/components/form/source_zone_selector.html.twig
+#: src/AbstractModel.php:145
+msgid "Source"
+msgstr ""
+
+#: templates/components/form/source_zone_selector.html.twig src/Zone.php:53
+msgid "Carbon intensity zone"
+msgid_plural "Carbon intensity zones"
+msgstr[0] ""
+msgstr[1] ""
 
 #: templates/computerusageprofile.html.twig src/ComputerUsageProfile.php:162
 #: src/ComputerUsageProfile.php:184
@@ -31,32 +83,64 @@ msgstr ""
 msgid "Days of week where the computer usually runs"
 msgstr ""
 
-#: templates/usageinfo.html.twig
-msgid "Asset usage"
+#: templates/quick-report.html.twig src/Report.php:121
+msgid "GLPI Carbon"
 msgstr ""
 
-#: templates/usageinfo.html.twig
-msgid "Usage profile"
-msgid_plural "Usage profiles"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/networkequipmenttype.html.twig
+#: templates/monitortype.html.twig
 msgid ""
-"This power value is used as default when the power of a network equipment "
-"model is unknown"
+"This power value is used as default when the power of a monitor model is "
+"unknown"
 msgstr ""
 
-#: templates/networkequipmenttype.html.twig templates/computertype.html.twig
-#: templates/monitortype.html.twig
-msgid "Power"
-msgid_plural "Powers"
+#: templates/environmentalimpact-item.html.twig
+msgid "Usage"
+msgstr ""
+
+#: templates/environmentalimpact-item.html.twig
+msgid "Reset data"
+msgstr ""
+
+#: templates/environmentalimpact-item.html.twig
+msgid "Calculate data"
+msgstr ""
+
+#: templates/environmentalimpact-item.html.twig src/EmbodiedImpact.php:47
+msgid "Embodied impact"
+msgid_plural "Embodied impacts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/networkequipmenttype.html.twig templates/computertype.html.twig
-#: templates/monitortype.html.twig
-msgid "Do not evaluate"
+#: templates/pages/CarbonIntensitySource/tab_zone.html.twig
+msgid "No zone available"
+msgstr ""
+
+#: templates/pages/CarbonIntensitySource/tab_zone.html.twig
+msgid "Please run the automatic action to downlaod data from this source."
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Impact engine"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Usage carbon emissions are always calculated internally"
+msgstr ""
+
+#: templates/config.html.twig
+msgid "Danger zone"
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Reset usage impacts. This will delete all calculated usage impacts for all "
+"assets."
+msgstr ""
+
+#: templates/config.html.twig
+msgid ""
+"Reset embodied impacts. This will delete all calculated embodied impacts for "
+"all assets."
 msgstr ""
 
 #: templates/history/status-item.html.twig
@@ -154,46 +238,10 @@ msgstr ""
 msgid "Legend"
 msgstr ""
 
-#: templates/config.html.twig
-msgid "Impact engine"
-msgstr ""
-
-#: templates/config.html.twig
-msgid "Usage carbon emissions are always calculated internally"
-msgstr ""
-
-#: templates/config.html.twig
-msgid "Danger zone"
-msgstr ""
-
-#: templates/config.html.twig
+#: templates/networkequipmenttype.html.twig
 msgid ""
-"Reset usage impacts. This will delete all calculated usage impacts for all "
-"assets."
-msgstr ""
-
-#: templates/config.html.twig
-msgid ""
-"Reset embodied impacts. This will delete all calculated embodied impacts for "
-"all assets."
-msgstr ""
-
-#: templates/abstractmodel.html.twig
-msgid ""
-"The impacts below shall include the manufacturing, disposal and recycling "
-"processes only."
-msgstr ""
-
-#: templates/abstractmodel.html.twig
-msgid "Take care of the expected units before setting an impact."
-msgstr ""
-
-#: templates/abstractmodel.html.twig
-msgid "Data quality"
-msgstr ""
-
-#: templates/abstractmodel.html.twig
-msgid "Data source"
+"This power value is used as default when the power of a network equipment "
+"model is unknown"
 msgstr ""
 
 #: templates/dashboard/unhandled-computers-card.html.twig
@@ -205,6 +253,10 @@ msgstr ""
 #: templates/dashboard/unhandled-computers-card.html.twig
 #, php-format
 msgid "It represents %s percent of your parc that contains %s computers."
+msgstr ""
+
+#: templates/dashboard/usage-carbon-emission-last-year.html.twig
+msgid "Yearly Usage Carbon Emission"
 msgstr ""
 
 #: templates/dashboard/information-block.html.twig
@@ -237,6 +289,14 @@ msgid ""
 "about 20 meters."
 msgstr ""
 
+#: templates/dashboard/information-video-card.html.twig
+msgid "Want to know more ?"
+msgstr ""
+
+#: templates/dashboard/information-video-card.html.twig
+msgid "Here is a video about the impact of numeric on the enviromnent."
+msgstr ""
+
 #: templates/dashboard/monthly-carbon-emission.html.twig
 msgid "Monthly usage carbon emission"
 msgstr ""
@@ -244,14 +304,6 @@ msgstr ""
 #: templates/dashboard/monthly-carbon-emission.html.twig
 #, php-format
 msgid "Compared to %s"
-msgstr ""
-
-#: templates/dashboard/information-video-card.html.twig
-msgid "Want to know more ?"
-msgstr ""
-
-#: templates/dashboard/information-video-card.html.twig
-msgid "Here is a video about the impact of numeric on the enviromnent."
 msgstr ""
 
 #: templates/dashboard/unhandled-monitors-card.html.twig
@@ -265,63 +317,22 @@ msgid ""
 "It represents %s percent of your parc that contains %s network equipments."
 msgstr ""
 
-#: templates/dashboard/usage-carbon-emission-last-year.html.twig
-msgid "Yearly Usage Carbon Emission"
+#: templates/usageinfo.html.twig
+msgid "Asset usage"
 msgstr ""
 
-#: templates/computertype.html.twig
-msgid ""
-"This power value is used as default when the power of a computer model is "
-"unknown"
-msgstr ""
-
-#: templates/computertype.html.twig src/SearchOptions.php:306
-#: src/ComputerType.php:82
-msgid "Category"
-msgstr ""
-
-#: templates/quick-report.html.twig src/Report.php:121
-msgid "GLPI Carbon"
-msgstr ""
-
-#: templates/environmentalimpact-item.html.twig
-msgid "Usage"
-msgstr ""
-
-#: templates/environmentalimpact-item.html.twig
-msgid "Reset data"
-msgstr ""
-
-#: templates/environmentalimpact-item.html.twig
-msgid "Calculate data"
-msgstr ""
-
-#: templates/environmentalimpact-item.html.twig src/EmbodiedImpact.php:47
-msgid "Embodied impact"
-msgid_plural "Embodied impacts"
+#: templates/usageinfo.html.twig
+msgid "Usage profile"
+msgid_plural "Usage profiles"
 msgstr[0] ""
 msgstr[1] ""
-
-#: templates/monitortype.html.twig
-msgid ""
-"This power value is used as default when the power of a monitor model is "
-"unknown"
-msgstr ""
-
-#: templates/pages/CarbonIntensitySource/tab_zone.html.twig
-msgid "No zone available"
-msgstr ""
-
-#: templates/pages/CarbonIntensitySource/tab_zone.html.twig
-msgid "Please run the automatic action to downlaod data from this source."
-msgstr ""
 
 #: templates/location.html.twig src/Impact/Usage/Engine.php:48
 #: src/Impact/Embodied/Engine.php:53
 msgid "Boavizta"
 msgstr ""
 
-#: templates/location.html.twig src/SearchOptions.php:143 src/Location.php:191
+#: templates/location.html.twig src/Location.php:191 src/SearchOptions.php:143
 msgid "Boavizta zone"
 msgstr ""
 
@@ -329,315 +340,58 @@ msgstr ""
 msgid "Carbon intensity"
 msgstr ""
 
-#: templates/components/form/source_zone_selector.html.twig
-#: src/AbstractModel.php:145
-msgid "Source"
+#: setup.php:310
+msgid "Environmental Impact"
 msgstr ""
 
-#: templates/components/form/source_zone_selector.html.twig src/Zone.php:53
-msgid "Carbon intensity zone"
-msgid_plural "Carbon intensity zones"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/Source_Zone.php:84
-msgid "Source name"
+#: src/Dashboard/DemoProvider.php:76
+msgid "Usage carbon emission per month"
 msgstr ""
 
-#: src/Source_Zone.php:92
-msgid "Zone name"
+#: src/Dashboard/DemoProvider.php:88 src/Dashboard/DemoProvider.php:189
+#: src/Dashboard/Provider.php:1099
+msgid "Carbon emission"
 msgstr ""
 
-#: src/Source_Zone.php:100 src/Source_Zone.php:183 src/Source_Zone.php:267
-#: src/Zone.php:138
-msgid "Download enabled"
+#: src/Dashboard/DemoProvider.php:88 src/Dashboard/DemoProvider.php:189
+#: src/Dashboard/Provider.php:193 src/Dashboard/Provider.php:316
+#: src/Dashboard/Provider.php:1099 src/Dashboard/Provider.php:1101
+msgid "CO₂eq"
 msgstr ""
 
-#: src/Source_Zone.php:108
-msgid "Code"
+#: src/Dashboard/DemoProvider.php:106 src/Dashboard/DemoProvider.php:202
+#: src/Dashboard/Provider.php:1115
+msgid "Consumed energy"
 msgstr ""
 
-#: src/Source_Zone.php:162
-msgid "Not downloadable"
-msgstr ""
-
-#: src/Source_Zone.php:162
-msgid "This is a fallback source, there is no real-time data available"
-msgstr ""
-
-#: src/Source_Zone.php:184
-msgid "Source for historical"
-msgstr ""
-
-#: src/Source_Zone.php:397
-msgid "Enable / Disable"
-msgstr ""
-
-#: src/Source_Zone.php:523
-#: src/DataSource/CarbonIntensity/AbstractCronTask.php:132
-msgid "End"
-msgstr ""
-
-#: src/Command/ExportDashboardCommand.php:76
-msgid "Updating the report dashboard description"
-msgstr ""
-
-#: src/Command/ExportDashboardCommand.php:81
-msgid "Dashboard not found"
-msgstr ""
-
-#: src/Command/ExportDashboardCommand.php:107
-msgid "Error while saving dashboard description"
-msgstr ""
-
-#: src/Command/ExportDashboardCommand.php:111
+#: src/Dashboard/DemoProvider.php:242 src/Dashboard/Provider.php:534
 #, php-format
-msgid "Dashboard description saved to %s"
+msgid "plugin carbon - handled %s"
 msgstr ""
 
-#: src/Command/CreateTestInventoryCommand.php:149
-msgid "Creating test inventory"
-msgstr ""
-
-#: src/Command/ImportDashboardCommand.php:64 src/Profile.php:47
-#: src/Dashboard/Grid.php:254 src/SearchOptions.php:135 src/Location.php:76
-#: src/AbstractChildDropdown.php:58 src/UsageInfo.php:98
-#: install/install/create_dashboard.php:50
-msgid "Environmental impact"
-msgstr ""
-
-#: src/Command/CreateFakeCarbonIntensityCommand.php:70
-#: src/Command/CollectCarbonIntensityCommand.php:129
-msgid "Creating data source name"
-msgstr ""
-
-#: src/Command/CreateFakeCarbonIntensityCommand.php:81
-msgid "Creating data zone name"
-msgstr ""
-
-#: src/Command/CreateFakeCarbonIntensityCommand.php:92
-msgid "Creating fake data..."
-msgstr ""
-
-#: src/Command/CollectCarbonIntensityCommand.php:74
-msgid "Read carbon dioxyde intensity from external sources"
-msgstr ""
-
-#: src/Command/CollectCarbonIntensityCommand.php:89
-msgid "Source:"
-msgstr ""
-
-#: src/Command/CollectCarbonIntensityCommand.php:100
-msgid ""
-"The selected source does not enumerates its supported zones. Trying to "
-"identify a zone from an address"
-msgstr ""
-
-#: src/Command/CollectCarbonIntensityCommand.php:104
-msgid "Geocoding is not enabled. Cannot resolve an address into a zone"
-msgstr ""
-
-#: src/Command/CollectCarbonIntensityCommand.php:109
-msgid "Address:"
-msgstr ""
-
-#: src/Command/CollectCarbonIntensityCommand.php:112
-msgid "Zone:"
-msgstr ""
-
-#: src/Command/CollectCarbonIntensityCommand.php:136
-msgid "This source does not exist"
-msgstr ""
-
-#: src/Command/CollectCarbonIntensityCommand.php:155
-msgid "The zone is not handled by the data source"
-msgstr ""
-
-#: src/Command/CollectCarbonIntensityCommand.php:161
-msgid "Reading data..."
-msgstr ""
-
-#: src/Controller/UsageImpactController.php:107
-#: src/Controller/UsageImpactController.php:140
-#: src/Controller/EmbodiedImpactController.php:103
-#: src/Controller/EmbodiedImpactController.php:134
-msgid "Reset denied."
-msgstr ""
-
-#: src/Controller/UsageImpactController.php:113
-#: src/Controller/UsageImpactController.php:168
-#: src/Controller/EmbodiedImpactController.php:109
-#: src/Controller/EmbodiedImpactController.php:153
-msgid "Reset failed."
-msgstr ""
-
-#: src/Controller/UsageImpactController.php:115
-msgid "All usage impact data has been reset."
-msgstr ""
-
-#: src/Controller/UsageImpactController.php:124
-#: src/Controller/UsageImpactController.php:177
-#: src/Controller/EmbodiedImpactController.php:118
-#: src/Controller/EmbodiedImpactController.php:162
-msgid "Missing arguments in the request."
-msgstr ""
-
-#: src/Controller/UsageImpactController.php:132
-#: src/Controller/UsageImpactController.php:156
-#: src/Controller/UsageImpactController.php:183
-#: src/Controller/UsageImpactController.php:193
-#: src/Controller/EmbodiedImpactController.php:126
-#: src/Controller/EmbodiedImpactController.php:168
-msgid "Bad arguments."
-msgstr ""
-
-#: src/Controller/UsageImpactController.php:199
-msgid "Missing data prevents historization of this asset."
-msgstr ""
-
-#: src/Controller/UsageImpactController.php:201
-msgid "Update of global warming potential failed."
-msgstr ""
-
-#: src/Controller/UsageImpactController.php:206
-#: src/Controller/EmbodiedImpactController.php:177
-msgid "Unable to find calculation engine for this asset."
-msgstr ""
-
-#: src/Controller/UsageImpactController.php:211
-msgid "Update of usage impact failed."
-msgstr ""
-
-#: src/Controller/EmbodiedImpactController.php:107
-msgid "All embodied impact data has been reset."
-msgstr ""
-
-#: src/Controller/AjaxController.php:79
-msgid "Access denied."
-msgstr ""
-
-#: src/Controller/AjaxController.php:83
-msgid "Bad request."
-msgstr ""
-
-#: src/Controller/AjaxController.php:88
-msgid "Item not found."
-msgstr ""
-
-#: src/Controller/AjaxController.php:91
-msgid "Update failed."
-msgstr ""
-
-#: src/CronTask.php:110
-msgid "Find the Alpha3 country code (ISO3166)"
-msgstr ""
-
-#: src/CronTask.php:111
-msgid "Maximum number of locations to solve"
-msgstr ""
-
-#: src/CronTask.php:116
-msgid "Download carbon emissions from Watttime"
-msgstr ""
-
-#: src/CronTask.php:117 src/DataSource/CarbonIntensity/Rte/CronTask.php:96
-#: src/DataSource/CarbonIntensity/ElectricityMaps/CronTask.php:91
-msgid "Maximum number of entries to download"
-msgstr ""
-
-#: src/CronTask.php:122
-msgid "Compute usage environmental impact for all assets"
-msgstr ""
-
-#: src/CronTask.php:123 src/CronTask.php:128
-msgid "Maximum number of entries to calculate"
-msgstr ""
-
-#: src/CronTask.php:127
-msgid "Compute embodied environmental impact for all assets"
-msgstr ""
-
-#: src/CronTask.php:290
-msgid "No zone to download"
-msgstr ""
-
-#: src/Report.php:54
-msgid "Carbon report"
-msgid_plural "Carbon reports"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/Report.php:109
+#: src/Dashboard/DemoProvider.php:243 src/Dashboard/Provider.php:535
 #, php-format
-msgid ""
-"Demo mode enabled. The data below are not representative of the assets in "
-"the database. %sDisable demo mode%s"
+msgid "plugin carbon - unhandled %s"
 msgstr ""
 
-#: src/AbstractImpact.php:128 src/CarbonEmission.php:159
-msgid "Date of evaluation"
+#: src/Dashboard/DemoProvider.php:274
+msgid "plugin carbon - handled assets ratio"
 msgstr ""
 
-#: src/AbstractImpact.php:135 src/CarbonEmission.php:166
-msgid "Engine"
+#: src/Dashboard/DemoProvider.php:297 src/Dashboard/Provider.php:497
+msgid "Handled"
 msgstr ""
 
-#: src/AbstractImpact.php:142 src/CarbonEmission.php:173
-msgid "Engine version"
+#: src/Dashboard/DemoProvider.php:302 src/Dashboard/Provider.php:502
+msgid "Unhandled"
 msgstr ""
 
-#: src/CarbonIntensity.php:91
-msgid "Emission date"
+#: src/Dashboard/DemoProvider.php:325
+msgid "plugin carbon - Usage carbon emission"
 msgstr ""
 
-#: src/CarbonIntensity.php:118
-msgid "Intensity"
-msgstr ""
-
-#: src/ComputerUsageProfile.php:56
-msgid "Computer usage profile"
-msgid_plural "Computer usage profiles"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/ComputerUsageProfile.php:126
-msgid "Start time is invalid"
-msgstr ""
-
-#: src/ComputerUsageProfile.php:131
-msgid "Stop time is invalid"
-msgstr ""
-
-#: src/Source.php:48
-msgid "Carbon intensity source"
-msgid_plural "Carbon intensity sources"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/CarbonEmission.php:55
-msgid "Carbon Emission"
-msgid_plural "Carbon Emissions"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/CarbonEmission.php:128
-msgid "Energy"
-msgstr ""
-
-#: src/CarbonEmission.php:136
-msgid "Emission"
-msgstr ""
-
-#: src/CarbonEmission.php:144
-msgid "Energy quality"
-msgstr ""
-
-#: src/CarbonEmission.php:152
-msgid "Emission quality"
-msgstr ""
-
-#: src/AbstractModel.php:156
-msgid "Quality"
+#: src/Dashboard/DemoProvider.php:492 src/Dashboard/Provider.php:427
+msgid "handled assets ratio"
 msgstr ""
 
 #: src/Dashboard/Grid.php:61 src/AbstractChildDropdown.php:67
@@ -692,10 +446,11 @@ msgstr ""
 msgid "Handled assets count"
 msgstr ""
 
-#: src/Dashboard/Provider.php:193 src/Dashboard/Provider.php:316
-#: src/Dashboard/Provider.php:1099 src/Dashboard/Provider.php:1101
-#: src/Dashboard/DemoProvider.php:88 src/Dashboard/DemoProvider.php:189
-msgid "CO₂eq"
+#: src/Dashboard/Grid.php:254 src/UsageInfo.php:98 src/Profile.php:47
+#: src/Location.php:76 src/Command/ImportDashboardCommand.php:64
+#: src/AbstractChildDropdown.php:58 src/SearchOptions.php:135
+#: install/install/create_dashboard.php:50
+msgid "Environmental impact"
 msgstr ""
 
 #: src/Dashboard/Provider.php:195 src/Dashboard/Provider.php:318
@@ -753,30 +508,8 @@ msgstr ""
 msgid "Yt"
 msgstr ""
 
-#: src/Dashboard/Provider.php:427 src/Dashboard/DemoProvider.php:492
-msgid "handled assets ratio"
-msgstr ""
-
-#: src/Dashboard/Provider.php:497 src/Dashboard/DemoProvider.php:297
-msgid "Handled"
-msgstr ""
-
-#: src/Dashboard/Provider.php:502 src/Dashboard/DemoProvider.php:302
-msgid "Unhandled"
-msgstr ""
-
 #: src/Dashboard/Provider.php:507
 msgid "Ignored"
-msgstr ""
-
-#: src/Dashboard/Provider.php:534 src/Dashboard/DemoProvider.php:242
-#, php-format
-msgid "plugin carbon - handled %s"
-msgstr ""
-
-#: src/Dashboard/Provider.php:535 src/Dashboard/DemoProvider.php:243
-#, php-format
-msgid "plugin carbon - unhandled %s"
 msgstr ""
 
 #: src/Dashboard/Provider.php:584
@@ -790,11 +523,6 @@ msgstr ""
 
 #: src/Dashboard/Provider.php:994 src/Dashboard/Widget.php:167
 msgid "Consumed energy and carbon emission per month"
-msgstr ""
-
-#: src/Dashboard/Provider.php:1099 src/Dashboard/DemoProvider.php:88
-#: src/Dashboard/DemoProvider.php:189
-msgid "Carbon emission"
 msgstr ""
 
 #: src/Dashboard/Provider.php:1105 src/Toolbox.php:304
@@ -827,11 +555,6 @@ msgstr ""
 
 #: src/Dashboard/Provider.php:1112 src/Toolbox.php:311
 msgid "YWh"
-msgstr ""
-
-#: src/Dashboard/Provider.php:1115 src/Dashboard/DemoProvider.php:106
-#: src/Dashboard/DemoProvider.php:202
-msgid "Consumed energy"
 msgstr ""
 
 #: src/Dashboard/Widget.php:68
@@ -899,16 +622,65 @@ msgstr ""
 msgid "Handled percentage"
 msgstr ""
 
-#: src/Dashboard/DemoProvider.php:76
-msgid "Usage carbon emission per month"
+#: src/ComputerUsageProfile.php:56
+msgid "Computer usage profile"
+msgid_plural "Computer usage profiles"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ComputerUsageProfile.php:126
+msgid "Start time is invalid"
 msgstr ""
 
-#: src/Dashboard/DemoProvider.php:274
-msgid "plugin carbon - handled assets ratio"
+#: src/ComputerUsageProfile.php:131
+msgid "Stop time is invalid"
 msgstr ""
 
-#: src/Dashboard/DemoProvider.php:325
-msgid "plugin carbon - Usage carbon emission"
+#: src/UsageInfo.php:63
+msgid "Usage informations"
+msgstr ""
+
+#: src/UsageInfo.php:249
+#, php-format
+msgid "%s More information %s"
+msgstr ""
+
+#: src/CronTask.php:110
+msgid "Find the Alpha3 country code (ISO3166)"
+msgstr ""
+
+#: src/CronTask.php:111
+msgid "Maximum number of locations to solve"
+msgstr ""
+
+#: src/CronTask.php:116
+msgid "Download carbon emissions from Watttime"
+msgstr ""
+
+#: src/CronTask.php:117 src/DataSource/CarbonIntensity/Rte/CronTask.php:96
+#: src/DataSource/CarbonIntensity/ElectricityMaps/CronTask.php:91
+msgid "Maximum number of entries to download"
+msgstr ""
+
+#: src/CronTask.php:122
+msgid "Compute usage environmental impact for all assets"
+msgstr ""
+
+#: src/CronTask.php:123 src/CronTask.php:128
+msgid "Maximum number of entries to calculate"
+msgstr ""
+
+#: src/CronTask.php:127
+msgid "Compute embodied environmental impact for all assets"
+msgstr ""
+
+#: src/CronTask.php:290
+msgid "No zone to download"
+msgstr ""
+
+#: src/Zone.php:138 src/Source_Zone.php:100 src/Source_Zone.php:183
+#: src/Source_Zone.php:267
+msgid "Download enabled"
 msgstr ""
 
 #: src/DataTracking/AbstractTracked.php:78
@@ -935,19 +707,204 @@ msgstr ""
 msgid "Measured data"
 msgstr ""
 
-#: src/NetworkEquipmentType.php:52 src/SearchOptions.php:166
-#: src/ComputerType.php:74 src/MonitorType.php:52
+#: src/NetworkEquipmentType.php:52 src/ComputerType.php:74
+#: src/SearchOptions.php:166 src/MonitorType.php:52
 msgid "Power consumption"
 msgstr ""
 
-#: src/SearchOptions.php:186 src/SearchOptions.php:319
-#: src/SearchOptions.php:332 src/SearchOptions.php:345
-msgid "Ignore environmental impact"
+#: src/CarbonEmission.php:55
+msgid "Carbon Emission"
+msgid_plural "Carbon Emissions"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/CarbonEmission.php:128
+msgid "Energy"
 msgstr ""
 
-#: src/SearchOptions.php:244 src/SearchOptions.php:368
-#: src/SearchOptions.php:445
-msgid "Is historizable"
+#: src/CarbonEmission.php:136
+msgid "Emission"
+msgstr ""
+
+#: src/CarbonEmission.php:144
+msgid "Energy quality"
+msgstr ""
+
+#: src/CarbonEmission.php:152
+msgid "Emission quality"
+msgstr ""
+
+#: src/CarbonEmission.php:159 src/AbstractImpact.php:128
+msgid "Date of evaluation"
+msgstr ""
+
+#: src/CarbonEmission.php:166 src/AbstractImpact.php:135
+msgid "Engine"
+msgstr ""
+
+#: src/CarbonEmission.php:173 src/AbstractImpact.php:142
+msgid "Engine version"
+msgstr ""
+
+#: src/Config.php:143
+msgid "This action cannot be undone. Are you sure?"
+msgstr ""
+
+#: src/UsageImpact.php:42
+msgid "Usage impact"
+msgid_plural "Usage impacts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Toolbox.php:279
+msgid "W"
+msgstr ""
+
+#: src/Toolbox.php:280
+msgid "KW"
+msgstr ""
+
+#: src/Toolbox.php:281
+msgid "MW"
+msgstr ""
+
+#: src/Toolbox.php:282
+msgid "GW"
+msgstr ""
+
+#: src/Toolbox.php:283
+msgid "TW"
+msgstr ""
+
+#: src/Toolbox.php:284
+msgid "PW"
+msgstr ""
+
+#: src/Toolbox.php:285
+msgid "EW"
+msgstr ""
+
+#: src/Toolbox.php:286
+msgid "ZW"
+msgstr ""
+
+#: src/Toolbox.php:287
+msgid "YW"
+msgstr ""
+
+#: src/Toolbox.php:303
+msgid "Wh"
+msgstr ""
+
+#: src/Toolbox.php:327
+msgid "L"
+msgstr ""
+
+#: src/Toolbox.php:328
+msgid "m³"
+msgstr ""
+
+#: src/Toolbox.php:329
+msgid "dam³"
+msgstr ""
+
+#: src/Toolbox.php:330
+msgid "hm³"
+msgstr ""
+
+#: src/Toolbox.php:331
+msgid "Km³"
+msgstr ""
+
+#: src/Toolbox.php:399
+#, php-format
+msgid "%1$s %2$s"
+msgstr ""
+
+#: src/AbstractModel.php:156
+msgid "Quality"
+msgstr ""
+
+#: src/Source.php:48
+msgid "Carbon intensity source"
+msgid_plural "Carbon intensity sources"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Location.php:198
+msgid "Carbon intensity source and zone"
+msgstr ""
+
+#: src/Command/CollectCarbonIntensityCommand.php:74
+msgid "Read carbon dioxyde intensity from external sources"
+msgstr ""
+
+#: src/Command/CollectCarbonIntensityCommand.php:89
+msgid "Source:"
+msgstr ""
+
+#: src/Command/CollectCarbonIntensityCommand.php:100
+msgid ""
+"The selected source does not enumerates its supported zones. Trying to "
+"identify a zone from an address"
+msgstr ""
+
+#: src/Command/CollectCarbonIntensityCommand.php:104
+msgid "Geocoding is not enabled. Cannot resolve an address into a zone"
+msgstr ""
+
+#: src/Command/CollectCarbonIntensityCommand.php:109
+msgid "Address:"
+msgstr ""
+
+#: src/Command/CollectCarbonIntensityCommand.php:112
+msgid "Zone:"
+msgstr ""
+
+#: src/Command/CollectCarbonIntensityCommand.php:129
+#: src/Command/CreateFakeCarbonIntensityCommand.php:70
+msgid "Creating data source name"
+msgstr ""
+
+#: src/Command/CollectCarbonIntensityCommand.php:136
+msgid "This source does not exist"
+msgstr ""
+
+#: src/Command/CollectCarbonIntensityCommand.php:155
+msgid "The zone is not handled by the data source"
+msgstr ""
+
+#: src/Command/CollectCarbonIntensityCommand.php:161
+msgid "Reading data..."
+msgstr ""
+
+#: src/Command/ExportDashboardCommand.php:76
+msgid "Updating the report dashboard description"
+msgstr ""
+
+#: src/Command/ExportDashboardCommand.php:81
+msgid "Dashboard not found"
+msgstr ""
+
+#: src/Command/ExportDashboardCommand.php:107
+msgid "Error while saving dashboard description"
+msgstr ""
+
+#: src/Command/ExportDashboardCommand.php:111
+#, php-format
+msgid "Dashboard description saved to %s"
+msgstr ""
+
+#: src/Command/CreateFakeCarbonIntensityCommand.php:81
+msgid "Creating data zone name"
+msgstr ""
+
+#: src/Command/CreateFakeCarbonIntensityCommand.php:92
+msgid "Creating fake data..."
+msgstr ""
+
+#: src/Command/CreateTestInventoryCommand.php:149
+msgid "Creating test inventory"
 msgstr ""
 
 #: src/Impact/History/AbstractAsset.php:398
@@ -961,6 +918,14 @@ msgstr ""
 #: src/Impact/History/AbstractAsset.php:412
 #, php-format
 msgid "%d entries calculated"
+msgstr ""
+
+#: src/Impact/Embodied/AbstractEmbodiedImpact.php:115
+msgid "Connection to Boavizta failed."
+msgstr ""
+
+#: src/Impact/Embodied/AbstractEmbodiedImpact.php:119
+msgid "Embodied impact evaluation falied."
 msgstr ""
 
 #: src/Impact/Type.php:159
@@ -1220,14 +1185,6 @@ msgstr ""
 msgid "Incidence of disease"
 msgstr ""
 
-#: src/Impact/Embodied/AbstractEmbodiedImpact.php:115
-msgid "Connection to Boavizta failed."
-msgstr ""
-
-#: src/Impact/Embodied/AbstractEmbodiedImpact.php:119
-msgid "Embodied impact evaluation falied."
-msgstr ""
-
 #: src/ComputerType.php:58
 msgid "Unspecified"
 msgstr ""
@@ -1252,24 +1209,25 @@ msgstr ""
 msgid "Cloud server"
 msgstr ""
 
-#: src/Config.php:143
-msgid "This action cannot be undone. Are you sure?"
+#: src/Report.php:54
+msgid "Carbon report"
+msgid_plural "Carbon reports"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Report.php:109
+#, php-format
+msgid ""
+"Demo mode enabled. The data below are not representative of the assets in "
+"the database. %sDisable demo mode%s"
 msgstr ""
 
-#: src/DataSource/Lca/Boaviztapi/Client.php:267
-msgid "An error occured while processing the response from Boaviztapi"
+#: src/CarbonIntensity.php:91
+msgid "Emission date"
 msgstr ""
 
-#: src/DataSource/Lca/Boaviztapi/Config.php:107
-msgid "Invalid Boavizta API URL"
-msgstr ""
-
-#: src/DataSource/Lca/Boaviztapi/Config.php:116
-msgid "Test of Boavizta API URL failed"
-msgstr ""
-
-#: src/DataSource/Lca/Boaviztapi/Config.php:124
-msgid "Connection to Boavizta API established"
+#: src/CarbonIntensity.php:118
+msgid "Intensity"
 msgstr ""
 
 #: src/DataSource/CarbonIntensity/Rte/CronTask.php:61
@@ -1293,88 +1251,134 @@ msgstr ""
 msgid "Download carbon emissions from Electricity Maps"
 msgstr ""
 
-#: src/Location.php:198
-msgid "Carbon intensity source and zone"
+#: src/DataSource/CarbonIntensity/AbstractCronTask.php:132
+#: src/Source_Zone.php:523
+msgid "End"
 msgstr ""
 
-#: src/UsageInfo.php:63
-msgid "Usage informations"
+#: src/DataSource/Lca/Boaviztapi/Config.php:107
+msgid "Invalid Boavizta API URL"
 msgstr ""
 
-#: src/UsageInfo.php:249
-#, php-format
-msgid "%s More information %s"
+#: src/DataSource/Lca/Boaviztapi/Config.php:116
+msgid "Test of Boavizta API URL failed"
 msgstr ""
 
-#: src/UsageImpact.php:42
-msgid "Usage impact"
-msgid_plural "Usage impacts"
-msgstr[0] ""
-msgstr[1] ""
-
-#: src/Toolbox.php:279
-msgid "W"
+#: src/DataSource/Lca/Boaviztapi/Config.php:124
+msgid "Connection to Boavizta API established"
 msgstr ""
 
-#: src/Toolbox.php:280
-msgid "KW"
+#: src/DataSource/Lca/Boaviztapi/Client.php:267
+msgid "An error occured while processing the response from Boaviztapi"
 msgstr ""
 
-#: src/Toolbox.php:281
-msgid "MW"
+#: src/Controller/EmbodiedImpactController.php:103
+#: src/Controller/EmbodiedImpactController.php:134
+#: src/Controller/UsageImpactController.php:107
+#: src/Controller/UsageImpactController.php:140
+msgid "Reset denied."
 msgstr ""
 
-#: src/Toolbox.php:282
-msgid "GW"
+#: src/Controller/EmbodiedImpactController.php:107
+msgid "All embodied impact data has been reset."
 msgstr ""
 
-#: src/Toolbox.php:283
-msgid "TW"
+#: src/Controller/EmbodiedImpactController.php:109
+#: src/Controller/EmbodiedImpactController.php:153
+#: src/Controller/UsageImpactController.php:113
+#: src/Controller/UsageImpactController.php:168
+msgid "Reset failed."
 msgstr ""
 
-#: src/Toolbox.php:284
-msgid "PW"
+#: src/Controller/EmbodiedImpactController.php:118
+#: src/Controller/EmbodiedImpactController.php:162
+#: src/Controller/UsageImpactController.php:124
+#: src/Controller/UsageImpactController.php:177
+msgid "Missing arguments in the request."
 msgstr ""
 
-#: src/Toolbox.php:285
-msgid "EW"
+#: src/Controller/EmbodiedImpactController.php:126
+#: src/Controller/EmbodiedImpactController.php:168
+#: src/Controller/UsageImpactController.php:132
+#: src/Controller/UsageImpactController.php:156
+#: src/Controller/UsageImpactController.php:183
+#: src/Controller/UsageImpactController.php:193
+msgid "Bad arguments."
 msgstr ""
 
-#: src/Toolbox.php:286
-msgid "ZW"
+#: src/Controller/EmbodiedImpactController.php:177
+#: src/Controller/UsageImpactController.php:206
+msgid "Unable to find calculation engine for this asset."
 msgstr ""
 
-#: src/Toolbox.php:287
-msgid "YW"
+#: src/Controller/AjaxController.php:79
+msgid "Access denied."
 msgstr ""
 
-#: src/Toolbox.php:303
-msgid "Wh"
+#: src/Controller/AjaxController.php:83
+msgid "Bad request."
 msgstr ""
 
-#: src/Toolbox.php:327
-msgid "L"
+#: src/Controller/AjaxController.php:88
+msgid "Item not found."
 msgstr ""
 
-#: src/Toolbox.php:328
-msgid "m³"
+#: src/Controller/AjaxController.php:91
+msgid "Update failed."
 msgstr ""
 
-#: src/Toolbox.php:329
-msgid "dam³"
+#: src/Controller/UsageImpactController.php:115
+msgid "All usage impact data has been reset."
 msgstr ""
 
-#: src/Toolbox.php:330
-msgid "hm³"
+#: src/Controller/UsageImpactController.php:199
+msgid "Missing data prevents historization of this asset."
 msgstr ""
 
-#: src/Toolbox.php:331
-msgid "Km³"
+#: src/Controller/UsageImpactController.php:201
+msgid "Update of global warming potential failed."
 msgstr ""
 
-#: src/Toolbox.php:399
-#, php-format
-msgid "%1$s %2$s"
+#: src/Controller/UsageImpactController.php:211
+msgid "Update of usage impact failed."
+msgstr ""
+
+#: src/SearchOptions.php:186 src/SearchOptions.php:319
+#: src/SearchOptions.php:332 src/SearchOptions.php:345
+msgid "Ignore environmental impact"
+msgstr ""
+
+#: src/SearchOptions.php:244 src/SearchOptions.php:368
+#: src/SearchOptions.php:445
+msgid "Is historizable"
+msgstr ""
+
+#: src/Source_Zone.php:84
+msgid "Source name"
+msgstr ""
+
+#: src/Source_Zone.php:92
+msgid "Zone name"
+msgstr ""
+
+#: src/Source_Zone.php:108
+msgid "Code"
+msgstr ""
+
+#: src/Source_Zone.php:162
+msgid "Not downloadable"
+msgstr ""
+
+#: src/Source_Zone.php:162
+msgid "This is a fallback source, there is no real-time data available"
+msgstr ""
+
+#: src/Source_Zone.php:184
+msgid "Source for historical"
+msgstr ""
+
+#: src/Source_Zone.php:397
+msgid "Enable / Disable"
 msgstr ""
 
 #: install/install/create_automatic_actions.php:52
@@ -1395,10 +1399,6 @@ msgstr ""
 
 #: install/install/create_uasge_profiles.php:52
 msgid "Office hours"
-msgstr ""
-
-#: setup.php:310
-msgid "Environmental Impact"
 msgstr ""
 
 #: hook.php:101
